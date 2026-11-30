@@ -2,4 +2,4 @@
 - 罩式炉的列沿用目前的双层表头结构，第一层展示罩式炉的第几阶段，第二层展示该阶段的参数，表格的吸附功能还是以罩式炉机组为单位吸附，而非以罩式炉阶段为单位吸附
 - 参数筛选时，要可以配置罩式炉显示几个阶段，阶段的参数显示哪些，和现有的参数筛选的形式可以不一样，但是需要都在参数筛选按钮里面配置
 - 罩式炉的参数值的获取分成两个部分，一部分从 pg 库的 qm_hib_baf_phase 里面来，根据 out_mat_no 和 out_mat_repeat_prod_no 可以查到各个阶段 phase 的起始温度 start_temperature、结束温度 end_temperature、持续时间 real_time、开始时间 start_time 和变温速率 temperature_change_rate；另一部分内罩氮气流量、内罩氢气流量、内罩炉压跟别机组的工艺参数一样获取，通过 qm_biz_data_theme_item 里面的 item_key 去 qm_track_parameter_index 里面查，只是查询时，qm_track_parameter_index 里面的item_key后面会拼接有 `-phase` 来区别不同阶段的值
-- 内罩氮气流量、内罩氢气流量、内罩炉压工艺参数的计算逻辑也需要实现，在 quality-calc 服务的/cal/function/baf-phase 的接口里面实现，创建对应的计算类，实现相关逻辑，这个函数的输入是 BafPhaseFunctionDTO，计算对应钢卷的在各个罩式炉阶段的内罩氮气流量、内罩氢气流量、内罩炉压的平均值，这需要查询 qm_hib_baf_phase 获得钢卷的在各个罩式炉阶段开始结束时间（通过 start_time）
+- 内罩氮气流量、内罩氢气流量、内罩炉压工艺参数的计算逻辑也需要实现，在 quality-calc 服务的/cal/function/baf-phase 的接口里面实现，创建对应的计算类，实现相关逻辑，这个函数的输入是 BafPhaseFunctionDTO，计算对应钢卷的在各个罩式炉阶段的内罩氮气流量、内罩氢气流量、内罩炉压的平均值，这需要查询 qm_hib_baf_phase 获得钢卷的在各个罩式炉阶段开始、结束时间（通过 start_time 和 real_time 推断），然后根据这个时间去 tdengine 库的 digital_coil 中读取 baf
