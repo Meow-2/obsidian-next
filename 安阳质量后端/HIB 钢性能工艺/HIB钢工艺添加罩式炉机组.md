@@ -1,4 +1,4 @@
 - 罩式炉有 N 个阶段，每个阶段的参数是固定的，为起始温度、结束温度、持续时间、变温速率、保护气、炉压，这 N 个阶段的参数构成了罩式炉所有的列，1<=N<=23
 - 罩式炉的列沿用目前的双层表头结构，第一层展示罩式炉的第几阶段，第二层展示该阶段的参数，表格的吸附功能还是以罩式炉机组为单位吸附，而非以罩式炉阶段为单位吸附
 - 参数筛选时，要可以配置罩式炉显示几个阶段，阶段的参数显示哪些，和现有的参数筛选的形式可以不一样，但是需要都在参数筛选按钮里面配置
-- 罩式炉的参数值的获取分成两个部分，一部分从 pg 库的 qm_hib_baf_phase 里面来，根据 out_mat_no 和 out_mat_repeat_prod_no 可以查到各个阶段 phase的起始温度 start_temperature、结束温度 end_temperature、持续时间 real_time、开始时间 start_time和变温速率 temperature_change_rate；另一部分跟别的工艺参数一样获取，从 qm_tem
+- 罩式炉的参数值的获取分成两个部分，一部分从 pg 库的 qm_hib_baf_phase 里面来，根据 out_mat_no 和 out_mat_repeat_prod_no 可以查到各个阶段 phase的起始温度 start_temperature、结束温度 end_temperature、持续时间 real_time、开始时间 start_time和变温速率 temperature_change_rate；另一部分跟别机组的工艺参数一样获取，只是
