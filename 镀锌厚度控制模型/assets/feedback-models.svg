@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="936" viewBox="0 0 1120 936" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-weight="400" text-anchor="middle">
 <title>反馈控制模型内部调用关系</title>
-<desc>闭环控制模型匹配带钢段、分解实测曲线，按需修正设备位置及求压目标，调用前馈模型求压。对应带钢段到达测厚仪后验证效果。</desc>
+<desc>闭环控制模型匹配带钢段、分解实测曲线，按需修正设备位置及求压目标，调用前馈模型求压。本轮结合常量和残差修正求压目标，历史稳态残差用于后续余量预设定。</desc>
 <rect x="2" y="2" width="1116" height="932" rx="16" fill="#F3F8FB" stroke="#196C9F" stroke-width="3"/>
 <path d="M2 60V18Q2 2 18 2H1102Q1118 2 1118 18V60Z" fill="#163956"/>
 <text x="560" y="41" font-size="29" fill="#fff">闭环控制模型</text>
@@ -14,7 +14,7 @@
 <text x="160" y="157" font-size="26" fill="#196C9F">四分量分解</text>
 <path d="M295 118V178" fill="none" stroke="#BAD4E4" stroke-width="1.6" stroke-linejoin="round"/>
 <text x="660" y="139" font-size="22" fill="#163956">匹配带钢段，剔除边部数据后分解锌重曲线</text>
-<text x="660" y="173" font-size="22" fill="#455F74">分解结果　一次项、二次项、常量、残差</text>
+<text x="660" y="173" font-size="22" fill="#455F74">一次项、二次项、常量、残差<tspan fill="#00786F">（历史残差用于余量预设定）</tspan></text>
 <path d="M524 192v19" fill="none" stroke="#455F74" stroke-width="3" stroke-linejoin="round"/>
 <path d="M519 210l5 9 5 -9" fill="none" stroke="#455F74" stroke-width="3" stroke-linejoin="round"/>
 <rect x="24" y="222" width="1000" height="138" rx="10" fill="#fff" stroke="#BAD4E4" stroke-width="2"/>
@@ -42,9 +42,9 @@
 <text x="160" y="528" font-size="25" fill="#196C9F">常量控制模型</text>
 <path d="M295 492V546M664 492V546" fill="none" stroke="#BAD4E4" stroke-width="1.6" stroke-linejoin="round"/>
 <text x="480" y="508" font-size="19" fill="#455F74">输入</text>
-<text x="480" y="539" font-size="22" fill="#163956">常量、当前目标锌重</text>
+<text x="480" y="539" font-size="22" fill="#163956">常量、残差、当前目标锌重</text>
 <text x="844" y="508" font-size="19" fill="#455F74">输出</text>
-<text x="844" y="539" font-size="22" fill="#163956">修正后的求压目标</text>
+<text x="844" y="539" font-size="22" fill="#163956">本轮修正后的求压目标</text>
 <path d="M844 559v20" fill="none" stroke="#455F74" stroke-width="3" stroke-linejoin="round"/>
 <path d="M839 578l5 9 5 -9" fill="none" stroke="#455F74" stroke-width="3" stroke-linejoin="round"/>
 <rect x="24" y="590" width="398" height="110" rx="10" fill="#fff" stroke="#196C9F" stroke-width="2"/>
