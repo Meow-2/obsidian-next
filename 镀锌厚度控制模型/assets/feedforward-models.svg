@@ -72,7 +72,7 @@
 <rect width="808" height="64" rx="10" fill="#00786F"/>
 <text x="116" y="41" font-size="24">第二步　压力调节</text>
 <path d="M232 14V50" stroke="#71B8B2" stroke-width="1.5"/>
-<text x="520" y="40" font-size="22">下发气刀压力设定值（mbar）</text>
+<text x="520" y="40" font-size="22">下发气刀压力设定值</text>
 </g>
 </g>
 </g>
