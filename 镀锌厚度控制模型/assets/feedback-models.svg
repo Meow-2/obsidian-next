@@ -79,7 +79,7 @@
 <rect y="185" width="1000" height="60" rx="10" fill="#00786F"/>
 <path d="M232 197V233" stroke="#71B8B2" stroke-width="1.5"/>
 <text x="116" y="224" font-size="24" fill="#fff">控制输出 · 压力</text>
-<text x="616" y="223" font-size="22" fill="#fff">按需下发上下气刀压力设定值</text>
+<text x="616" y="223" font-size="22" fill="#fff">下发上下气刀压力设定值</text>
 </g>
 </g>
 <path d="M524 836v17" fill="none" stroke="#455F74" stroke-width="3" stroke-linejoin="round"/>
