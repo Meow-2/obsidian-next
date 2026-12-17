@@ -3,10 +3,11 @@
 <desc>四个预设定模型给出设备初始位置与两面余量。厚度预测模型和压力反解模型从当前压力开始反复试算，预测锌重接近目标且压力符合限值后下发。</desc>
 <rect x="1" y="1" width="1118" height="742" rx="10" fill="#F3F8FB" stroke="#F3F8FB" stroke-width="2"/>
 <rect x="24" y="18" width="1072" height="56" rx="10" fill="#163956" stroke="#163956" stroke-width="2"/>
-<text x="560" y="55" font-size="26" fill="#fff">新卷规格、历史记录、带速与气源</text>
+<text x="560" y="55" font-size="26" fill="#fff">带钢规格、产线速度、气刀气源</text>
 <rect x="24" y="106" width="1072" height="170" rx="14" fill="#E7F2F9" stroke="#86AFC8" stroke-width="2"/>
 <path d="M560 75V97" fill="none" stroke="#455F74" stroke-width="3" stroke-linejoin="round"/><path d="M0 0L-12 -6V6Z" fill="#455F74" transform="translate(560 106) rotate(90)"/>
-<text x="560" y="143" font-size="26" fill="#163956">预设定模型</text>
+<text x="49" text-anchor="start" y="143" font-size="26" fill="#163956">预设定模型</text>
+<text x="1071" y="142" text-anchor="end" font-size="21" fill="#455F74">历史数据用于查表计算或模型训练</text>
 <rect x="49" y="161" width="242" height="96" rx="10" fill="#fff" stroke="#BAD4E4" stroke-width="2"/>
 <text x="170" y="199" font-size="24" fill="#196C9F">高度预设定模型</text>
 <text x="170" y="237" font-size="21" fill="#163956">气刀初始高度</text>
