@@ -1,12 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="840" viewBox="0 0 1120 840" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-weight="400" text-anchor="middle">
-<title>前馈控制模型内部调用关系</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="900" viewBox="0 0 1120 900" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-weight="400" text-anchor="middle">
+<title>前馈控制中的模型调用关系</title>
 <desc>四个预设定模型给出设备初始位置与两面余量。厚度预测模型和压力反解模型从当前压力开始反复试算，预测锌重接近目标且压力符合限值后下发。</desc>
-<rect x="1" y="1" width="1118" height="838" rx="10" fill="#F3F8FB" stroke="#F3F8FB" stroke-width="2"/>
-<rect x="24" y="18" width="1072" height="56" rx="10" fill="#163956" stroke="#163956" stroke-width="2"/>
-<text x="560" y="55" font-size="26" fill="#fff">带钢规格、产线速度、气刀气源</text>
+<rect x="2" y="2" width="1116" height="896" rx="16" fill="#F3F8FB" stroke="#196C9F" stroke-width="3"/>
+<path d="M2 60V18Q2 2 18 2H1102Q1118 2 1118 18V60Z" fill="#163956"/>
+<text x="560" y="41" font-size="29" fill="#fff">前馈控制</text>
+<g transform="translate(0 60)">
+<rect x="24" y="16" width="1072" height="60" rx="10" fill="#DCECF6"/>
+<path d="M180 27V65" stroke="#86AFC8" stroke-width="2"/>
+<text x="102" y="54" font-size="23" fill="#163956">控制输入</text>
+<text x="638" y="54" font-size="22" fill="#163956">带钢规格、产线速度、气刀气源、设备实际位置和当前气刀压力</text>
 <rect x="24" y="106" width="1072" height="230" rx="14" fill="#E7F2F9" stroke="#86AFC8" stroke-width="2"/>
-<path d="M560 75V97" fill="none" stroke="#455F74" stroke-width="3" stroke-linejoin="round"/><path d="M0 0L-12 -6V6Z" fill="#455F74" transform="translate(560 106) rotate(90)"/>
-<text x="49" text-anchor="start" y="143" font-size="26" fill="#163956">预设定模型</text>
+<path d="M560 76V97" fill="none" stroke="#455F74" stroke-width="3" stroke-linejoin="round"/><path d="M0 0L-12 -6V6Z" fill="#455F74" transform="translate(560 106) rotate(90)"/>
+<text x="49" text-anchor="start" y="143" font-size="26" fill="#196C9F">预设定模型</text>
 <path d="M202 121V147" stroke="#86AFC8" stroke-width="2"/>
 <text x="227" y="142" text-anchor="start" font-size="21" fill="#455F74">预设值可通过查询历史参数表获得，也可用基于历史数据训练的神经网络预测。</text>
 <rect x="40" y="161" width="1040" height="158" rx="8" fill="#fff" stroke="#BED5E4" stroke-width="1.5"/>
@@ -43,9 +48,9 @@
 <g transform="translate(0 60)">
 <g transform="translate(24 313)" fill="#fff">
 <rect width="808" height="64" rx="10" fill="#00786F"/>
-<text x="116" y="41" font-size="24">第一步　位置调节</text>
+<text x="116" y="41" font-size="24">控制输出 · 位置</text>
 <path d="M232 14V50" stroke="#71B8B2" stroke-width="1.5"/>
-<text x="520" y="40" font-size="22">下发气刀高度、上下刀距和校正辊位置设定值</text>
+<text x="520" y="40" font-size="22">换卷时下发气刀高度、上下刀距和校正辊位置设定值</text>
 </g>
 <rect x="850" y="313" width="246" height="126" rx="10" fill="#DFEEF7"/>
 <text x="973" y="367" font-size="21" fill="#163956">单面基准值 ＋ 余量</text>
@@ -68,11 +73,12 @@
 <text x="560" y="578" font-size="22" fill="#196C9F">下一次试算压力</text>
 <path d="M890 588V641" fill="none" stroke="#455F74" stroke-width="3"/><path d="M890 651l-6 -12h12Z" fill="#455F74"/>
 <text x="868" y="628" text-anchor="end" font-size="21" fill="#455F74">预测锌重接近目标且压力未超限</text>
-<g transform="translate(156 652)" fill="#fff">
-<rect width="808" height="64" rx="10" fill="#00786F"/>
-<text x="116" y="41" font-size="24">第二步　压力调节</text>
+<g transform="translate(24 652)" fill="#fff">
+<rect width="1072" height="64" rx="10" fill="#00786F"/>
+<text x="116" y="41" font-size="24">控制输出 · 压力</text>
 <path d="M232 14V50" stroke="#71B8B2" stroke-width="1.5"/>
-<text x="520" y="40" font-size="22">下发气刀压力设定值</text>
+<text x="652" y="40" font-size="22">按当前工况下发气刀压力设定值</text>
+</g>
 </g>
 </g>
 </g>
