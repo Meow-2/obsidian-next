@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="936" viewBox="0 0 1120 936" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-weight="400" text-anchor="middle">
-<title>反馈控制模型内部调用关系</title>
-<desc>闭环控制模型匹配带钢段、分解实测曲线，按需修正设备位置及求压目标，调用前馈模型求压。残差用于评估局部波动和欠镀风险。</desc>
+<title>反馈控制中的模型调用关系</title>
+<desc>反馈控制根据实测锌重曲线修正设备位置和求压目标，复用前馈控制中的厚度预测模型和压力反解模型求压。残差用于评估局部波动和欠镀风险。</desc>
 <rect x="2" y="2" width="1116" height="932" rx="16" fill="#F3F8FB" stroke="#196C9F" stroke-width="3"/>
 <path d="M2 60V18Q2 2 18 2H1102Q1118 2 1118 18V60Z" fill="#163956"/>
-<text x="560" y="41" font-size="29" fill="#fff">闭环控制模型</text>
+<text x="560" y="41" font-size="29" fill="#fff">反馈控制</text>
 <g transform="translate(4 60)">
 <rect x="24" y="16" width="1000" height="60" rx="10" fill="#DCECF6"/>
 <path d="M180 27V65" stroke="#86AFC8" stroke-width="2"/>
-<text x="102" y="54" font-size="23" fill="#163956">模型输入</text>
+<text x="102" y="54" font-size="23" fill="#163956">控制输入</text>
 <text x="602" y="54" font-size="21" fill="#163956">一个周期的上下表面实测锌重曲线、带钢参数、气刀参数及其他工况参数</text>
 <path d="M524 76V102m-5 -9 5 9 5 -9" stroke="#455F74" stroke-width="3" fill="none"/>
 <rect x="24" y="105" width="1000" height="86" rx="10" fill="#E7F2F9" stroke="#BAD4E4" stroke-width="2"/>
@@ -62,7 +62,7 @@
 <path d="M820 719l5 9 5 -9" fill="none" stroke="#455F74" stroke-width="3" stroke-linejoin="round"/>
 <rect x="24" y="731" width="1000" height="58" rx="10" fill="#00786F" stroke="#00786F" stroke-width="2"/>
 <path d="M300 743v34" fill="none" stroke="#71B8B2" stroke-width="1.6" stroke-linejoin="round"/>
-<text x="162" y="769" font-size="24" fill="#fff">模型输出</text>
+<text x="162" y="769" font-size="24" fill="#fff">控制输出</text>
 <text x="662" y="768" font-size="22" fill="#fff">气刀压力设定值（校验通过后下发）</text>
 <path d="M524 790v17" fill="none" stroke="#455F74" stroke-width="3" stroke-linejoin="round"/>
 <path d="M519 806l5 9 5 -9" fill="none" stroke="#455F74" stroke-width="3" stroke-linejoin="round"/>
