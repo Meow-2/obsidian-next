@@ -27,7 +27,7 @@
 <rect x="49" y="313" width="762" height="85" rx="10" fill="#DFEEF7" stroke="#DFEEF7" stroke-width="2"/>
 <rect x="829" y="313" width="242" height="85" rx="10" fill="#DFEEF7" stroke="#DFEEF7" stroke-width="2"/>
 <text x="430" y="347" font-size="22" fill="#163956">按预设值调整气刀高度、上下刀距和校正辊位置</text>
-<text x="430" y="380" font-size="21" fill="#455F74">实时读取设备实际位置、带速和当前气刀压力</text>
+<text x="430" y="380" font-size="21" fill="#455F74">读取设备实际位置、带速和当前气刀压力</text>
 <text x="950" y="347" font-size="21" fill="#163956">单面基准值 ＋ 余量</text>
 <text x="950" y="380" font-size="21" fill="#455F74">得到单面目标锌重</text>
 <path d="M430 399V421H230V438" fill="none" stroke="#455F74" stroke-width="3" stroke-linejoin="round"/><path d="M0 0L-12 -6V6Z" fill="#455F74" transform="translate(230 448) rotate(90)"/>
