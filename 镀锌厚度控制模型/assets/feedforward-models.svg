@@ -45,7 +45,7 @@
 <rect width="808" height="64" rx="10" fill="#00786F"/>
 <text x="116" y="41" font-size="24">第一步　位置调节</text>
 <path d="M232 14V50" stroke="#71B8B2" stroke-width="1.5"/>
-<text x="520" y="40" font-size="22">按预设值调整气刀高度、上下刀距和校正辊位置</text>
+<text x="520" y="40" font-size="22">下发气刀高度、上下刀距和校正辊位置设定值</text>
 </g>
 <rect x="850" y="313" width="246" height="126" rx="10" fill="#DFEEF7"/>
 <text x="973" y="367" font-size="21" fill="#163956">单面基准值 ＋ 余量</text>
