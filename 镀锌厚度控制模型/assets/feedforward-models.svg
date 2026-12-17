@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="900" viewBox="0 0 1120 900" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-weight="400" text-anchor="middle">
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="878" viewBox="0 0 1120 878" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-weight="400" text-anchor="middle">
 <title>前馈控制中的模型调用关系</title>
 <desc>四个预设定模型给出设备初始位置与两面余量。厚度预测模型和压力反解模型从当前压力开始反复试算，预测锌重接近目标且压力符合限值后下发。</desc>
-<rect x="2" y="2" width="1116" height="896" rx="16" fill="#F3F8FB" stroke="#196C9F" stroke-width="3"/>
+<rect x="2" y="2" width="1116" height="874" rx="16" fill="#F3F8FB" stroke="#196C9F" stroke-width="3"/>
 <path d="M2 60V18Q2 2 18 2H1102Q1118 2 1118 18V60Z" fill="#163956"/>
 <text x="560" y="41" font-size="29" fill="#fff">前馈控制</text>
 <g transform="translate(0 60)">
@@ -55,31 +55,33 @@
 <rect x="850" y="313" width="246" height="126" rx="10" fill="#DFEEF7"/>
 <text x="973" y="367" font-size="21" fill="#163956">单面基准值 ＋ 余量</text>
 <text x="973" y="402" font-size="21" fill="#455F74">得到单面目标锌重</text>
-<path d="M230 377V475" stroke="#455F74" stroke-width="3"/><path d="M230 484l-6 -12h12Z" fill="#455F74"/>
-<text x="252" y="439" text-anchor="start" font-size="21" fill="#455F74">读取设备实际位置、带速和当前气刀压力</text>
-<path d="M973 439V460H890V475" fill="none" stroke="#455F74" stroke-width="3" stroke-linejoin="round"/><path d="M890 484l-6 -12h12Z" fill="#455F74"/>
-<g transform="translate(0 36)">
-<rect x="24" y="450" width="412" height="138" rx="10" fill="#fff" stroke="#196C9F" stroke-width="2"/>
-<rect x="684" y="450" width="412" height="138" rx="10" fill="#fff" stroke="#196C9F" stroke-width="2"/>
-<text x="230" y="488" font-size="26" fill="#196C9F">厚度预测模型</text>
-<text x="230" y="530" font-size="22" fill="#163956">代入当前压力或试算压力</text>
-<text x="230" y="565" font-size="22" fill="#163956">预测上下两面的锌重</text>
-<text x="890" y="488" font-size="26" fill="#196C9F">压力反解模型</text>
-<text x="890" y="530" font-size="22" fill="#163956">逐面比较预测锌重与目标锌重</text>
-<text x="890" y="565" font-size="22" fill="#163956">偏厚则增压，偏薄则减压</text>
-<path d="M437 491H672" fill="none" stroke="#196C9F" stroke-width="3" stroke-linejoin="round"/><path d="M0 0L-12 -6V6Z" fill="#196C9F" transform="translate(682 491) rotate(0)"/>
-<text x="560" y="477" font-size="22" fill="#196C9F">预测锌重</text>
-<path d="M683 546H448" fill="none" stroke="#196C9F" stroke-width="3" stroke-linejoin="round"/><path d="M0 0L-12 -6V6Z" fill="#196C9F" transform="translate(438 546) rotate(180)"/>
-<text x="560" y="578" font-size="22" fill="#196C9F">下一次试算压力</text>
-<path d="M890 588V641" fill="none" stroke="#455F74" stroke-width="3"/><path d="M890 651l-6 -12h12Z" fill="#455F74"/>
-<text x="868" y="628" text-anchor="end" font-size="21" fill="#455F74">预测锌重接近目标且压力未超限</text>
-<g transform="translate(24 652)" fill="#fff">
-<rect width="1072" height="64" rx="10" fill="#00786F"/>
-<text x="116" y="41" font-size="24">控制输出 · 压力</text>
-<path d="M232 14V50" stroke="#71B8B2" stroke-width="1.5"/>
-<text x="652" y="40" font-size="22">按当前工况下发气刀压力设定值</text>
+<path d="M260 377V475" stroke="#455F74" stroke-width="3"/><path d="M260 484l-6 -12h12Z" fill="#455F74"/>
+<text x="282" y="439" text-anchor="start" font-size="21" fill="#455F74">读取设备实际位置、带速和当前气刀压力</text>
+<path d="M973 439V460H860V475" fill="none" stroke="#455F74" stroke-width="3" stroke-linejoin="round"/><path d="M860 484l-6 -12h12Z" fill="#455F74"/>
+<g transform="translate(60 486)">
+<g id="pressure-solver" fill="#163956" font-size="20">
+<rect width="400" height="136" rx="10" fill="#fff" stroke="#196C9F" stroke-width="2"/>
+<rect x="600" width="400" height="136" rx="10" fill="#fff" stroke="#196C9F" stroke-width="2"/>
+<g fill="#196C9F" font-size="25">
+<text x="200" y="36">厚度预测模型</text>
+<text x="800" y="36">压力反解模型</text>
 </g>
+<path d="M18 49H382M618 49H982" stroke="#C9DFEB" stroke-width="1.6"/>
+<text x="200" y="81">输入　当前工况、当前压力或试算压力</text>
+<text x="200" y="116">输出　上下两面的预测锌重</text>
+<text x="800" y="81">输入　目标锌重、当前工况和当前压力</text>
+<text x="800" y="116">输出　气刀压力设定值</text>
+<g fill="#196C9F" font-size="21">
+<text x="500" y="34">预测锌重</text>
+<path d="M401 48H588M599 91H412" fill="none" stroke="#196C9F" stroke-width="3"/>
+<path d="M599 48l-12 -6v12Z M401 91l12 -6v12Z"/>
+<text x="500" y="123">下一次试算压力</text>
 </g>
+<path d="M800 137V182m-5 -9 5 9 5 -9" fill="none" stroke="#455F74" stroke-width="3"/>
+<text x="780" y="168" text-anchor="end" font-size="21" fill="#455F74">预测锌重接近目标且压力未超限</text>
+<rect y="185" width="1000" height="60" rx="10" fill="#00786F"/>
+<path d="M232 197V233" stroke="#71B8B2" stroke-width="1.5"/>
+<text x="116" y="224" font-size="24" fill="#fff">控制输出 · 压力</text>
+<text x="616" y="223" font-size="22" fill="#fff">下发气刀压力设定值</text>
 </g>
-</g>
-</svg>
+</g></g></g></svg>
