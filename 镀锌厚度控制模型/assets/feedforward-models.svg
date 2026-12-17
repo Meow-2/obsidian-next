@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="744" viewBox="0 0 1120 744" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-weight="400" text-anchor="middle">
-<title>前馈控制模型调用顺序</title>
+<title>前馈控制模型内部调用关系</title>
 <desc>四个预设定模型给出设备初始位置与两面余量。厚度预测模型和压力反解模型从当前压力开始反复试算，预测锌重接近目标且压力符合限值后下发。</desc>
 <rect x="1" y="1" width="1118" height="742" rx="10" fill="#F3F8FB" stroke="#F3F8FB" stroke-width="2"/>
 <rect x="24" y="18" width="1072" height="56" rx="10" fill="#163956" stroke="#163956" stroke-width="2"/>
@@ -27,7 +27,7 @@
 <rect x="49" y="313" width="762" height="85" rx="10" fill="#DFEEF7" stroke="#DFEEF7" stroke-width="2"/>
 <rect x="829" y="313" width="242" height="85" rx="10" fill="#DFEEF7" stroke="#DFEEF7" stroke-width="2"/>
 <text x="430" y="347" font-size="22" fill="#163956">按预设值调整气刀高度、上下刀距和校正辊位置</text>
-<text x="430" y="380" font-size="21" fill="#455F74">读取设备实际位置、带速和当前气刀压力</text>
+<text x="430" y="380" font-size="21" fill="#455F74">实时读取设备实际位置、带速和当前气刀压力</text>
 <text x="950" y="347" font-size="21" fill="#163956">单面基准值 ＋ 余量</text>
 <text x="950" y="380" font-size="21" fill="#455F74">得到单面目标锌重</text>
 <path d="M430 399V421H230V438" fill="none" stroke="#455F74" stroke-width="3" stroke-linejoin="round"/><path d="M0 0L-12 -6V6Z" fill="#455F74" transform="translate(230 448) rotate(90)"/>
@@ -44,8 +44,6 @@
 <text x="560" y="477" font-size="22" fill="#196C9F">预测锌重</text>
 <path d="M683 546H448" fill="none" stroke="#196C9F" stroke-width="3" stroke-linejoin="round"/><path d="M0 0L-12 -6V6Z" fill="#196C9F" transform="translate(438 546) rotate(180)"/>
 <text x="560" y="578" font-size="22" fill="#196C9F">下一次试算压力</text>
-<path d="M230 643V599" fill="none" stroke="#196C9F" stroke-width="3" stroke-linejoin="round" stroke-dasharray="6 4"/><path d="M0 0L-12 -6V6Z" fill="#196C9F" transform="translate(230 590) rotate(-90)"/>
-<text x="230" y="684" font-size="21" fill="#455F74">带速或设备位置变化时重新预测</text>
 <path d="M890 589V618" fill="none" stroke="#00786F" stroke-width="3" stroke-linejoin="round"/><path d="M0 0L-12 -6V6Z" fill="#00786F" transform="translate(890 628) rotate(90)"/>
 <rect x="684" y="630" width="412" height="94" rx="10" fill="#00786F" stroke="#00786F" stroke-width="2"/>
 <text x="890" y="702" font-size="23" fill="#fff">下发气刀压力设定值（mbar）</text>
