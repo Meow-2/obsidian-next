@@ -67,10 +67,18 @@
 <text x="800" y="36">压力反解模型</text>
 </g>
 <path d="M18 49H382M618 49H982" stroke="#C9DFEB" stroke-width="1.6"/>
-<text x="200" y="81">输入　当前工况、当前压力或试算压力</text>
-<text x="200" y="116">输出　上下两面的预测锌重</text>
-<text x="800" y="81">输入　目标锌重、当前工况和当前压力</text>
-<text x="800" y="116">输出　气刀压力设定值</text>
+<g text-anchor="start">
+<text x="32" y="82" fill="#455F74">输入</text>
+<text x="104" y="72">当前工况</text>
+<text x="104" y="96">当前压力或试算压力</text>
+<text x="32" y="124" fill="#455F74">输出</text>
+<text x="104" y="124">上下两面的预测锌重</text>
+<text x="632" y="82" fill="#455F74">输入</text>
+<text x="704" y="72">目标锌重、预测锌重</text>
+<text x="704" y="96">当前工况、当前压力</text>
+<text x="632" y="124" fill="#455F74">输出</text>
+<text x="704" y="124">气刀压力设定值</text>
+</g>
 <g fill="#196C9F" font-size="21">
 <text x="500" y="34">预测锌重</text>
 <path d="M401 48H588M599 91H412" fill="none" stroke="#196C9F" stroke-width="3"/>
