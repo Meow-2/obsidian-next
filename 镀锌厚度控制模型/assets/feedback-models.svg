@@ -57,16 +57,16 @@
 </g>
 <path d="M18 49H382M618 49H982" stroke="#C9DFEB" stroke-width="1.6"/>
 <g text-anchor="start">
-<text x="32" y="82" fill="#455F74">输入</text>
-<text x="104" y="72">当前工况</text>
-<text x="104" y="96">当前压力或试算压力</text>
-<text x="32" y="124" fill="#455F74">输出</text>
-<text x="104" y="124">上下两面的预测锌重</text>
-<text x="632" y="82" fill="#455F74">输入</text>
-<text x="704" y="72">目标锌重、预测锌重</text>
-<text x="704" y="96">当前工况、当前压力</text>
-<text x="632" y="124" fill="#455F74">输出</text>
-<text x="704" y="124">气刀压力设定值</text>
+<text x="20" y="82" fill="#455F74">输入</text>
+<text x="80" y="72">当前工况</text>
+<text x="80" y="96">当前压力或试算压力</text>
+<text x="20" y="124" fill="#455F74">输出</text>
+<text x="80" y="124">上下两面的预测锌重</text>
+<text x="620" y="82" fill="#455F74">输入</text>
+<text x="680" y="72">目标锌重、预测锌重</text>
+<text x="680" y="96">当前工况、当前压力</text>
+<text x="620" y="124" fill="#455F74">输出</text>
+<text x="680" y="124">下一次试算压力或气刀压力设定值</text>
 </g>
 <g fill="#196C9F" font-size="21">
 <text x="500" y="34">预测锌重</text>
