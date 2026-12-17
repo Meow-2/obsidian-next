@@ -33,9 +33,9 @@
 <path d="M800 361v19" fill="none" stroke="#455F74" stroke-width="3" stroke-linejoin="round"/>
 <path d="M795 379l5 9 5 -9" fill="none" stroke="#455F74" stroke-width="3" stroke-linejoin="round"/>
 <rect x="24" y="391" width="1000" height="58" rx="10" fill="#00786F" stroke="#00786F" stroke-width="2"/>
-<path d="M300 403v34" fill="none" stroke="#71B8B2" stroke-width="1.6" stroke-linejoin="round"/>
-<text x="162" y="429" font-size="24" fill="#fff">位置调节</text>
-<text x="662" y="428" font-size="22" fill="#fff">按需下发框架两端和校正辊的位置设定值</text>
+<path d="M256 403v34" fill="none" stroke="#71B8B2" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="140" y="429" font-size="24" fill="#fff">控制输出 · 位置</text>
+<text x="640" y="428" font-size="22" fill="#fff">按需下发框架两端和校正辊的位置设定值</text>
 <path d="M524 450v19" fill="none" stroke="#455F74" stroke-width="3" stroke-linejoin="round"/>
 <path d="M519 468l5 9 5 -9" fill="none" stroke="#455F74" stroke-width="3" stroke-linejoin="round"/>
 <rect x="24" y="480" width="1000" height="78" rx="10" fill="#E7F2F9" stroke="#BAD4E4" stroke-width="2"/>
