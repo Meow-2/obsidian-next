@@ -1,62 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="850" viewBox="0 0 1120 850" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-weight="400" text-anchor="middle">
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="804" viewBox="0 0 1120 804" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-weight="400" text-anchor="middle">
 <title>前馈控制模型内部调用关系</title>
 <desc>四个预设定模型给出设备初始位置与两面余量。厚度预测模型和压力反解模型从当前压力开始反复试算，预测锌重接近目标且压力符合限值后下发。</desc>
-<rect x="1" y="1" width="1118" height="848" rx="10" fill="#F3F8FB" stroke="#F3F8FB" stroke-width="2"/>
+<rect x="1" y="1" width="1118" height="802" rx="10" fill="#F3F8FB" stroke="#F3F8FB" stroke-width="2"/>
 <rect x="24" y="18" width="1072" height="56" rx="10" fill="#163956" stroke="#163956" stroke-width="2"/>
 <text x="560" y="55" font-size="26" fill="#fff">带钢规格、产线速度、气刀气源</text>
-<rect x="24" y="106" width="1072" height="276" rx="14" fill="#E7F2F9" stroke="#86AFC8" stroke-width="2"/>
+<rect x="24" y="106" width="1072" height="230" rx="14" fill="#E7F2F9" stroke="#86AFC8" stroke-width="2"/>
 <path d="M560 75V97" fill="none" stroke="#455F74" stroke-width="3" stroke-linejoin="round"/><path d="M0 0L-12 -6V6Z" fill="#455F74" transform="translate(560 106) rotate(90)"/>
 <text x="49" text-anchor="start" y="143" font-size="26" fill="#163956">预设定模型</text>
 <text x="1071" y="142" text-anchor="end" font-size="21" fill="#455F74">历史数据用于查表计算或模型训练</text>
-<g transform="translate(170 0)" font-size="21" fill="#163956">
-<rect x="-121" y="161" width="242" height="202" rx="10" fill="#fff" stroke="#BAD4E4" stroke-width="2"/>
-<text y="195" font-size="24" fill="#196C9F">高度预设定模型</text>
-<text y="222" font-size="18" fill="#526F82">输入</text>
-<text y="246">带钢规格、气刀气源</text><text y="271" fill="#196C9F">产线速度</text>
-<path d="M-104 284H104" stroke="#D5E4EC" stroke-width="2"/>
-<text y="311" font-size="18" fill="#526F82">输出</text>
-<text y="343">气刀初始高度</text>
-<path d="M0 364V408" stroke="#455F74" stroke-width="3"/><path d="M0 417l-6 -12h12Z" fill="#455F74"/>
+<rect x="40" y="161" width="1040" height="158" rx="8" fill="#fff" stroke="#BED5E4" stroke-width="1.5"/>
+<path d="M40 213H1080M40 266H1080M122 161V319M430 161V319M644 161V319M866 161V319" stroke="#CFDFEA" stroke-width="1.6"/>
+<g fill="#455F74" font-size="21">
+<text x="81" y="195">模型</text>
+<text x="81" y="247">输入</text>
+<text x="81" y="300">输出</text>
 </g>
-<g transform="translate(430 0)" font-size="21" fill="#163956">
-<rect x="-121" y="161" width="242" height="202" rx="10" fill="#fff" stroke="#BAD4E4" stroke-width="2"/>
-<text y="195" font-size="24" fill="#196C9F">刀距预设定模型</text>
-<text y="222" font-size="18" fill="#526F82">输入</text>
-<text y="254">带钢规格、气刀气源</text>
-<path d="M-104 284H104" stroke="#D5E4EC" stroke-width="2"/>
-<text y="311" font-size="18" fill="#526F82">输出</text>
-<text y="343">上、下气刀初始刀距</text>
-<path d="M0 364V408" stroke="#455F74" stroke-width="3"/><path d="M0 417l-6 -12h12Z" fill="#455F74"/>
+<g transform="translate(276 0)" font-size="20" fill="#163956">
+<text y="195" font-size="23" fill="#196C9F">高度预设定模型</text>
+<text y="247">带钢规格、产线速度、气刀气源</text>
+<text y="300">气刀初始高度</text>
+<path d="M0 320V361" stroke="#455F74" stroke-width="3"/><path d="M0 371l-6 -12h12Z" fill="#455F74"/>
 </g>
-<g transform="translate(690 0)" font-size="21" fill="#163956">
-<rect x="-121" y="161" width="242" height="202" rx="10" fill="#fff" stroke="#BAD4E4" stroke-width="2"/>
-<text y="195" font-size="24" fill="#196C9F">校正辊预设定模型</text>
-<text y="222" font-size="18" fill="#526F82">输入</text>
-<text y="254">带钢规格、气刀气源</text>
-<path d="M-104 284H104" stroke="#D5E4EC" stroke-width="2"/>
-<text y="311" font-size="18" fill="#526F82">输出</text>
-<text y="343">校正辊初始位置</text>
-<path d="M0 364V408" stroke="#455F74" stroke-width="3"/><path d="M0 417l-6 -12h12Z" fill="#455F74"/>
+<g transform="translate(537 0)" font-size="20" fill="#163956">
+<text y="195" font-size="23" fill="#196C9F">刀距预设定模型</text>
+<text y="247">带钢规格、气刀气源</text>
+<text y="300">上、下气刀初始刀距</text>
+<path d="M0 320V361" stroke="#455F74" stroke-width="3"/><path d="M0 371l-6 -12h12Z" fill="#455F74"/>
 </g>
-<g transform="translate(950 0)" font-size="21" fill="#163956">
-<rect x="-121" y="161" width="242" height="202" rx="10" fill="#fff" stroke="#BAD4E4" stroke-width="2"/>
-<text y="195" font-size="24" fill="#196C9F">余量预设定模型</text>
-<text y="222" font-size="18" fill="#526F82">输入</text>
-<text y="254">带钢规格、气刀气源</text>
-<path d="M-104 284H104" stroke="#D5E4EC" stroke-width="2"/>
-<text y="311" font-size="18" fill="#526F82">输出</text>
-<text y="343">上、下表面锌重余量</text>
-<path d="M0 364V408" stroke="#455F74" stroke-width="3"/><path d="M0 417l-6 -12h12Z" fill="#455F74"/>
+<g transform="translate(755 0)" font-size="20" fill="#163956">
+<text y="195" font-size="23" fill="#196C9F">校正辊预设定模型</text>
+<text y="247">带钢规格、气刀气源</text>
+<text y="300">校正辊初始位置</text>
+<path d="M0 320V361" stroke="#455F74" stroke-width="3"/><path d="M0 371l-6 -12h12Z" fill="#455F74"/>
 </g>
-<g transform="translate(0 106)">
-<rect x="49" y="313" width="762" height="85" rx="10" fill="#DFEEF7" stroke="#DFEEF7" stroke-width="2"/>
-<rect x="829" y="313" width="242" height="85" rx="10" fill="#DFEEF7" stroke="#DFEEF7" stroke-width="2"/>
+<g transform="translate(973 0)" font-size="20" fill="#163956">
+<text y="195" font-size="23" fill="#196C9F">余量预设定模型</text>
+<text y="247">带钢规格、气刀气源</text>
+<text y="300">上、下表面锌重余量</text>
+<path d="M0 320V361" stroke="#455F74" stroke-width="3"/><path d="M0 371l-6 -12h12Z" fill="#455F74"/>
+</g>
+<g transform="translate(0 60)">
+<rect x="24" y="313" width="808" height="85" rx="10" fill="#DFEEF7" stroke="#DFEEF7" stroke-width="2"/>
+<rect x="850" y="313" width="246" height="85" rx="10" fill="#DFEEF7" stroke="#DFEEF7" stroke-width="2"/>
 <text x="430" y="347" font-size="22" fill="#163956">按预设值调整气刀高度、上下刀距和校正辊位置</text>
 <text x="430" y="380" font-size="21" fill="#455F74">读取设备实际位置、带速和当前气刀压力</text>
-<text x="950" y="347" font-size="21" fill="#163956">单面基准值 ＋ 余量</text>
-<text x="950" y="380" font-size="21" fill="#455F74">得到单面目标锌重</text>
+<text x="973" y="347" font-size="21" fill="#163956">单面基准值 ＋ 余量</text>
+<text x="973" y="380" font-size="21" fill="#455F74">得到单面目标锌重</text>
 <path d="M430 399V421H230V438" fill="none" stroke="#455F74" stroke-width="3" stroke-linejoin="round"/><path d="M0 0L-12 -6V6Z" fill="#455F74" transform="translate(230 448) rotate(90)"/>
-<path d="M950 399V421H890V438" fill="none" stroke="#455F74" stroke-width="3" stroke-linejoin="round"/><path d="M0 0L-12 -6V6Z" fill="#455F74" transform="translate(890 448) rotate(90)"/>
+<path d="M973 399V421H890V438" fill="none" stroke="#455F74" stroke-width="3" stroke-linejoin="round"/><path d="M0 0L-12 -6V6Z" fill="#455F74" transform="translate(890 448) rotate(90)"/>
 <rect x="24" y="450" width="412" height="138" rx="10" fill="#fff" stroke="#196C9F" stroke-width="2"/>
 <rect x="684" y="450" width="412" height="138" rx="10" fill="#fff" stroke="#196C9F" stroke-width="2"/>
 <text x="230" y="488" font-size="26" fill="#196C9F">厚度预测模型</text>
@@ -69,9 +60,9 @@
 <text x="560" y="477" font-size="22" fill="#196C9F">预测锌重</text>
 <path d="M683 546H448" fill="none" stroke="#196C9F" stroke-width="3" stroke-linejoin="round"/><path d="M0 0L-12 -6V6Z" fill="#196C9F" transform="translate(438 546) rotate(180)"/>
 <text x="560" y="578" font-size="22" fill="#196C9F">下一次试算压力</text>
-<path d="M890 589V618" fill="none" stroke="#00786F" stroke-width="3" stroke-linejoin="round"/><path d="M0 0L-12 -6V6Z" fill="#00786F" transform="translate(890 628) rotate(90)"/>
-<rect x="684" y="630" width="412" height="94" rx="10" fill="#00786F" stroke="#00786F" stroke-width="2"/>
-<text x="890" y="702" font-size="23" fill="#fff">下发气刀压力设定值（mbar）</text>
-<text x="890" y="665" font-size="20" fill="#fff">预测锌重接近目标且压力未超限</text>
+<path d="M890 589V607H560V623" fill="none" stroke="#00786F" stroke-width="3" stroke-linejoin="round"/><path d="M0 0L-12 -6V6Z" fill="#00786F" transform="translate(560 633) rotate(90)"/>
+<rect x="193" y="635" width="734" height="80" rx="10" fill="#00786F" stroke="#00786F" stroke-width="2"/>
+<text x="560" y="700" font-size="23" fill="#fff">下发气刀压力设定值（mbar）</text>
+<text x="560" y="666" font-size="20" fill="#fff">预测锌重接近目标且压力未超限</text>
 </g>
 </svg>
