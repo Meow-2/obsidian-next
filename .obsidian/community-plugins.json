@@ -14,5 +14,6 @@
   "templater-obsidian",
   "fast-note-sync",
   "custom-note-width",
-  "word-reader"
+  "word-reader",
+  "file-clipboard-tools"
 ]
