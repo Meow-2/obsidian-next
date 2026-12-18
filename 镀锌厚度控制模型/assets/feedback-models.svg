@@ -48,8 +48,8 @@
 <path d="M224 455V527" stroke="#455F74" stroke-width="3"/>
 <path d="M224 536l-6 -12h12Z" fill="#455F74"/>
 <text x="246" y="503" text-anchor="start" font-size="21" fill="#455F74">读取设备实际位置、带速和当前气刀压力</text>
-<path d="M875 361V495H824V527" fill="none" stroke="#455F74" stroke-width="3" stroke-linejoin="round"/>
-<path d="M824 536l-6 -12h12Z" fill="#455F74"/>
+<path d="M875 361V527" fill="none" stroke="#455F74" stroke-width="3" stroke-linejoin="round"/>
+<path d="M875 536l-6 -12h12Z" fill="#455F74"/>
 <g transform="translate(24 538)">
 <g id="pressure-solver" fill="#163956" font-size="20">
 <rect width="400" height="136" rx="10" fill="#fff" stroke="#196C9F" stroke-width="2"/>
