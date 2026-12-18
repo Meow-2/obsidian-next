@@ -73,9 +73,9 @@
 </g>
 <g fill="#196C9F" font-size="21">
 <text x="500" y="34">预测锌重</text>
-<path d="M401 48H588M599 91H412" fill="none" stroke="#196C9F" stroke-width="3"/>
-<path d="M599 48l-12 -6v12Z M401 91l12 -6v12Z"/>
-<text x="500" y="123">下一次试算压力</text>
+<path d="M401 48H588M599 81H412" fill="none" stroke="#196C9F" stroke-width="3"/>
+<path d="M599 48l-12 -6v12Z M401 81l12 -6v12Z"/>
+<text x="500" y="106">用二分法求出<tspan x="500" y="132">下一次试算压力</tspan></text>
 </g>
 <path d="M800 137V182m-5 -9 5 9 5 -9" fill="none" stroke="#455F74" stroke-width="3"/>
 <text x="780" y="168" text-anchor="end" font-size="21" fill="#455F74">预测锌重接近修正后的目标且压力未超限</text>
