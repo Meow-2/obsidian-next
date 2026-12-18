@@ -59,7 +59,7 @@
 <text x="200" y="36">厚度预测模型</text>
 <text x="800" y="36">压力反解模型</text>
 </g>
-<path d="M18 49H382M618 49H1112" stroke="#C9DFEB" stroke-width="1.6"/>
+<path d="M18 49H382M618 49H982" stroke="#C9DFEB" stroke-width="1.6"/>
 <g text-anchor="start">
 <text x="20" y="82" fill="#455F74">输入</text>
 <text x="80" y="72">当前工况</text>
@@ -94,5 +94,5 @@
 <text x="1070" y="317" font-size="21" fill="#196C9F">测<tspan x="1070" dy="29">厚</tspan><tspan x="1070" dy="29">反</tspan><tspan x="1070" dy="29">馈</tspan></text>
 </g>
 </g>
-<text x="524" y="1030" font-size="21" fill="#455F74">示例（g/m²）：下一轮实测 60，实际控制目标 60，偏差为 0，保留补偿量 −1，模型求压目标仍为 59</text>
+<text x="560" y="1092" font-size="21" fill="#455F74">示例（g/m²）：实测 60 − 实际控制目标 60 = 0，保留补偿量 −1，模型求压目标仍为 59</text>
 </svg>
