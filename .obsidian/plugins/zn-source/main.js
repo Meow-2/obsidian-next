@@ -1,29 +1,72 @@
-// 当前库专用的出处跳转。URI 只能选取本地表中的固定条目，不接收外部路径或命令。
+// 只注册当前库的出处协议，不监听笔记变化。URI 只能选择定位表中已登记的来源。
 const { Plugin, Notice } = require('obsidian');
 const { execFile } = require('child_process');
 const path = require('path');
-const fs = require('fs');
+const fs = require('fs/promises');
+
+// Word 被对话框阻塞时限制辅助进程的等待时间，不关闭用户的 Word。
+const WORD_TIMEOUT_MS = 30000;
 
 module.exports = class ZincSource extends Plugin {
     onload() {
         const dir = path.join(this.app.vault.adapter.getBasePath(), this.manifest.dir);
-        const targets = JSON.parse(fs.readFileSync(path.join(dir, 'targets.json'), 'utf8'));
-        this.registerObsidianProtocolHandler('zn-source', ({ id }) => {
-            if (typeof id !== 'string' || !/^d\d+p\d+$/.test(id) || !Object.hasOwn(targets, id)) {
+        // 缓存首次点击的读取任务，连点时共享一次读取。读取失败后允许下次重试。
+        let targets;
+        let unloaded = false;
+        let activeWordId;
+        let pendingWordId;
+        this.register(() => {
+            unloaded = true;
+            pendingWordId = undefined;
+        });
+
+        // 每次只运行一个定位进程。忙时仅保留最后点击的目标，避免积压过时的跳转。
+        const openWord = id => {
+            if (activeWordId) {
+                pendingWordId = id === activeWordId ? undefined : id;
+                return;
+            }
+            activeWordId = id;
+            const args = ['-NoProfile', '-NonInteractive', '-File', path.join(dir, 'locate.ps1'), '-Id', id];
+            execFile('C:\\Program Files\\PowerShell\\7\\pwsh.exe', args,
+                { windowsHide: true, timeout: WORD_TIMEOUT_MS }, error => {
+                    activeWordId = undefined;
+                    if (unloaded) return;
+                    if (error) new Notice(error.killed ? 'Word 定位超时，请检查是否有待处理的对话框。'
+                        : '出处定位失败，请检查原文件路径和段落内容。', 6500);
+                    const next = pendingWordId;
+                    pendingWordId = undefined;
+                    if (next) openWord(next);
+                });
+        };
+
+        this.registerObsidianProtocolHandler('zn-source', async ({ id }) => {
+            if (typeof id !== 'string' || !/^d\d+p\d+$/.test(id)) return;
+            let entries;
+            try {
+                targets ??= fs.readFile(path.join(dir, 'targets.json'), 'utf8').then(JSON.parse);
+                entries = await targets;
+            } catch {
+                targets = undefined;
+                if (!unloaded) new Notice('读取镀锌资料定位表失败。');
+                return;
+            }
+            if (unloaded) return;
+            if (!Object.hasOwn(entries, id)) {
                 new Notice('未找到对应的镀锌资料');
                 return;
             }
-            const { pdf } = targets[id];
-            // Edge 的 PDF 阅读器以文件物理页码定位。Word 按原文片段定位。
-            const program = pdf
-                ? 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
-                : 'C:\\Program Files\\PowerShell\\7\\pwsh.exe';
-            const args = pdf ? [pdf] : [
-                '-NoProfile', '-NonInteractive', '-File', path.join(dir, 'locate.ps1'), '-Id', id
-            ];
-            execFile(program, args, { windowsHide: true }, error => {
-                if (error) new Notice('出处定位失败，请检查原文件路径和段落内容。', 6500);
-            });
+            const { pdf } = entries[id];
+            if (pdf) {
+                // Edge 独立打开 PDF，浏览器生命周期不占用 Word 定位队列。
+                pendingWordId = undefined;
+                execFile('C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+                    [pdf], { windowsHide: true }, error => {
+                        if (error && !unloaded) new Notice('无法打开 PDF，请检查 Edge 和原文件路径。');
+                    });
+                return;
+            }
+            openWord(id);
         });
     }
 };
