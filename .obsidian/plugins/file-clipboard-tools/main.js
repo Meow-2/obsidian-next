@@ -51,12 +51,6 @@ module.exports = class FileClipboardToolsPlugin extends Plugin {
     });
     this.registerSharedClipboardHandlers();
 
-    this.resourceFileIndex = new Map();
-    this.rebuildResourceFileIndex();
-    this.registerEvent(this.app.vault.on("create", () => this.rebuildResourceFileIndex()));
-    this.registerEvent(this.app.vault.on("delete", () => this.rebuildResourceFileIndex()));
-    this.registerEvent(this.app.vault.on("rename", () => this.rebuildResourceFileIndex()));
-
     this.registerDomEvent(
       this.app.workspace.containerEl,
       "pointerdown",
@@ -502,12 +496,7 @@ module.exports = class FileClipboardToolsPlugin extends Plugin {
     }
 
     const resourceUrl = image && (image.currentSrc || image.src);
-    if (resourceUrl) {
-      const normalizedResource = this.normalizeResourceUrl(resourceUrl);
-      return this.resourceFileIndex.get(normalizedResource) || null;
-    }
-
-    return null;
+    return resourceUrl ? this.resolveResourceFile(resourceUrl) : null;
   }
 
   resolveLinkPath(rawPath, sourcePath) {
@@ -528,6 +517,7 @@ module.exports = class FileClipboardToolsPlugin extends Plugin {
     return this.app.metadataCache.getFirstLinkpathDest(linkPath, sourcePath) || null;
   }
 
+  /** 去掉资源版本号和片段后再解码，保留文件名中已转义的 # 等字符。 */
   normalizeResourceUrl(value) {
     try {
       const url = new URL(value);
@@ -539,12 +529,30 @@ module.exports = class FileClipboardToolsPlugin extends Plugin {
     }
   }
 
-  rebuildResourceFileIndex() {
-    const index = new Map();
-    for (const file of this.app.vault.getFiles()) {
-      index.set(this.normalizeResourceUrl(this.app.vault.getResourcePath(file)), file);
+  /**
+   * 图片只有渲染地址时，按路径后缀查询仓库现有索引，找不到则返回 null。
+   * 桌面与移动端的资源前缀不同，逐段尝试可避免依赖特定协议或本地根目录。
+   * 查询次数只取决于路径深度，文件变动后直接使用仓库的最新结果。
+   */
+  resolveResourceFile(resourceUrl) {
+    if (/^(?:data|blob):/i.test(resourceUrl)) return null;
+    let path;
+    try {
+      path = decodeURIComponent(new URL(resourceUrl).pathname);
+    } catch (_) {
+      return null;
     }
-    this.resourceFileIndex = index;
+
+    const { vault } = this.app;
+    const expected = this.normalizeResourceUrl(resourceUrl);
+    for (let slash = path.indexOf("/"); slash >= 0; slash = path.indexOf("/", slash + 1)) {
+      const file = vault.getAbstractFileByPath(path.slice(slash + 1));
+      // 同名附件和外部图片可能具有相同后缀，必须回查完整资源地址。
+      if (file instanceof TFile && this.normalizeResourceUrl(vault.getResourcePath(file)) === expected) {
+        return file;
+      }
+    }
+    return null;
   }
 
   getFullPath(file) {
@@ -1029,6 +1037,8 @@ module.exports = class FileClipboardToolsPlugin extends Plugin {
 
     this.registerEvent(
       this.app.vault.on("create", (file) => {
+        // 启动时已有文件也会触发 create，不能当作新粘贴的附件。
+        if (!this.app.workspace.layoutReady) return;
         if (!this.settings.enableSharedClipboardFormatting) return;
         if (!(file instanceof TFile) || file.extension.toLowerCase() === "md") return;
 

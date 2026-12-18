@@ -1,7 +1,7 @@
 {
   "id": "file-clipboard-tools",
   "name": "File & Clipboard Tools",
-  "version": "2.10.0",
+  "version": "2.10.1",
   "minAppVersion": "1.4.0",
   "description": "Attachment actions, caption editing, system clipboard copying, and shared clipboard note formatting.",
   "author": "Local",
