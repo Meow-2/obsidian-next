@@ -1,0 +1,140 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<div id="zn-coil">
+<style>
+#zn-coil{--top:var(--viz-series-1,light-dark(teal,aquamarine));--bottom:var(--viz-series-2,light-dark(indigo,plum));--ink:var(--foreground,CanvasText);--paper:var(--background,Canvas);--rule:color-mix(in srgb,var(--ink) 20%,var(--paper));font:14px/1.65 system-ui,sans-serif;color:var(--ink);max-width:940px;margin:auto;display:grid;gap:10px}
+#zn-coil svg{width:100%;display:block;fill:currentColor;font:12px system-ui}
+#zn-coil .stages{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+@media(min-width:770px){#zn-coil .stages{grid-template-columns:repeat(10,1fr)}}
+@media(max-width:390px){#zn-coil .stages{grid-template-columns:repeat(3,1fr)}}
+#zn-coil .event{display:grid;grid-template-columns:5em 1fr;gap:6px}
+#zn-coil .key{color:var(--muted-foreground,GrayText)}
+#zn-coil .legend{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+#zn-coil h2,#zn-coil h3{margin:0}
+#zn-coil h2{font-size:19px}
+#zn-coil h3{font-size:16px}
+#zn-coil .readout{min-height:9em}
+@media(prefers-reduced-motion:no-preference){#zn-coil .travel{transition:x 1.2s ease}}
+</style>
+<header><h2>一卷钢的镀锌旅程</h2>
+<div class="key text-small">示意工况 · 按事件排序，间隔不等时 · 双面下限 80，控制目标 84 g/m²</div></header>
+<div class="stages" aria-label="卷内事件"></div>
+<div class="legend">
+<button class="btn btn-primary" type="button" id="zn-play">▶ 播放</button>
+<button class="btn" type="button" id="zn-prev">上一步</button>
+<button class="btn" type="button" id="zn-next">下一步</button>
+<span class="tabular-nums" id="zn-count"></span>
+</div>
+<svg height="136" role="img" aria-label="带钢由左向右通过气刀和下游测厚仪，竖线标记正在跟踪的带钢段">
+<defs>
+<linearGradient id="zn-metal" x2="0" y2="1">
+<stop stop-color="var(--rule)"/><stop offset=".45" stop-color="var(--paper)"/><stop offset="1" stop-color="var(--rule)"/>
+</linearGradient>
+<g id="zn-head" fill="url(#zn-metal)" stroke="currentColor">
+<path d="M-23 -43H23L7 -24H-7Z"/><path d="M-7 -24L-13 -15M0 -24V-15M7 -24L13 -15" stroke="var(--top)" stroke-width="2"/>
+</g>
+<g id="zn-probe" stroke="currentColor" fill="url(#zn-metal)">
+<rect x="-24" y="-43" width="48" height="10" rx="2"/><path d="M-10 -33H10V-22H-10Z"/>
+</g>
+</defs>
+<rect y="53" width="100%" height="26" fill="url(#zn-metal)"/>
+<rect y="53" width="22%" height="26" fill="var(--rule)"/>
+<path stroke="var(--top)" stroke-width="2" d="M0 53H1000M0 79H1000"/>
+<svg x="22%" overflow="visible"><g transform="translate(0 66)"><use href="#zn-head"/><use href="#zn-head" transform="scale(1 -1)"/></g></svg>
+<svg x="78%" overflow="visible"><g transform="translate(0 66)"><use href="#zn-probe"/><use href="#zn-probe" transform="scale(1 -1)"/><path stroke="var(--bottom)" d="M0 -22V22" stroke-dasharray="3 2"/></g></svg>
+<rect class="tag" x="8%" y="49" width="5" height="34" fill="currentColor"/>
+<g text-anchor="middle"><text x="22%" y="15">气刀</text><text x="78%" y="15">测厚仪</text>
+<text x="50%" y="70">带钢运行 →</text>
+<text x="22%" y="129" id="zn-knife"/><text x="78%" y="129" id="zn-gauge"/></g>
+</svg>
+<section aria-live="polite" class="readout">
+<h3 id="zn-title"></h3>
+<div class="event"><span class="key">参与模型</span><span id="zn-model"></span>
+<div class="key">调节动作</div><span id="zn-action"></span>
+<div class="key">验证依据</div><span id="zn-check"></span></div>
+</section>
+<div class="legend"><strong>带宽方向锌重</strong><span style="color:var(--top)">━ 上表面</span><span style="color:var(--bottom)">┄ 下表面</span><span class="key">单面目标 42 g/m²</span></div>
+<svg height="160" role="img" id="zn-profile"></svg>
+<div class="key text-small" id="zn-note"></div>
+</div>
+<script>
+(()=>{
+const root=document.getElementById('zn-coil');
+const get=id=>root.querySelector('#zn-'+id);
+const pressure='厚度预测模型（神经网络）＋ 压力反解模型（二分法）';
+// 记录每个关键事件的触发条件、参与模型、动作及下一次判断依据。
+// 标记位置为示意图中的横向百分比。截面按操作侧至传动侧排列，空值表示暂无本卷有效扫描。
+const skew=[[46,45.4,45,44.2,43.5,42.9,42],[41,41.2,41.4,41.7,42,42.5,43]];
+const flat=[[44.1,44,44.2,44.1,43.9,44,44],[41.8,41.9,42,41.8,41.9,42,42]];
+const stable=[[42.2,42,42.1,42.2,42,41.9,42.1],[41.8,41.9,41.9,42,41.8,42.1,41.9]];
+const events=[
+['预设','焊缝还没到，先为新卷算好起点','高度、刀距、校正辊、余量预设定模型','按新卷规格和气源等计算初始位置，按需下发。每面基准 40，加 2 g/m² 余量。','读取设备实际位置，结合带速和当前压力求解初始压力。','前卷带尾','前卷',8,null],
+['换卷','新卷目标更高，提前切换压力',pressure,'焊缝到气刀前，分别试算上下压力。预测接近新目标且压力未超限时下发，保护新卷带头。','若新卷目标更低，则等焊缝过刀后再切换，保护前卷带尾。','焊缝将至','前卷',18,null],
+['带头','带头已过气刀，测厚仪还在看前卷','带钢运行距离跟踪','按带钢走过的距离跟踪焊缝。暂缓用下游读数修正新卷压力。','等新卷稳定工况段抵达测厚仪，并完成一次全宽扫描。','新卷带头','前卷',37,null],
+['扫描','首轮扫描发现上面偏厚，且两侧不均','上下表面分别做四分量分解','剔除边部后，用常量看整面、一次项看两侧、二次项看中部，残差用于评估局部风险。','本例上表面从操作侧到传动侧逐渐变薄。继续观察偏差是否持续超限。','本卷后续段','首个有效段',78,skew],
+['调平','两侧厚薄差持续超限，先调框架','气刀框架调节模型','按一次项和带钢规格差动调节框架两端，减小厚侧刀距、增大薄侧刀距。','等调后段复测。若是中部与两侧不均且确认由弯曲引起，则用校正辊微调模型。','框架调整段','调整前',22,skew],
+['调重','横向已平，上表面仍持续偏厚','常量控制模型 ＋ '+pressure,'根据常量偏差下修上表面用于反解的目标，本例上刀增压，吹掉更多锌液。下表面接近目标，保持。','框架调后段已复测。新压力的效果要等下一段到达，避免重复加压。','压力调整段','框架调后段',22,flat],
+['复测','压力调整段到达，两面均接近目标','四分量分解与反馈判定','对比调压前后的常量项，同时检查横向厚薄差与局部波动。偏差允许时保持设定。','单次接近目标只说明这一次调节有效，还要看后续扫描。','保持压力','压力调后段',78,stable],
+['提速','卷中提速，提前抵消增厚趋势',pressure,'模型预测原压力下锌层会变厚，立即按新带速反解并提高气刀压力。','此刻曲线仍来自提速前。跟踪变速过渡段，等新带速下的稳定段完成扫描。','提速段','提速前',22,stable],
+['稳态','提速后连续复测，锌重保持稳定','四分量分解与反馈判定','两面常量接近各自目标，横向偏差及残差均在示例允许范围内，保持设定并持续监测。','工况再变就重算压力，持续超差才再纠偏。减小余量需另做多卷验证。','匀速生产','提速后稳定段',78,[[42,42.1,41.9,42,42.2,42,42.1],[41.9,41.8,42,41.9,42,41.8,41.9]]],
+['卷尾','本卷收尾，下一卷接续','下一卷预设定模型 ＋ '+pressure,'本例下一卷目标更低。等尾部焊缝过刀后才切换压力，避免本卷尾部吹扫过强。','测厚仪继续跟踪本卷尾段。按焊缝区分两卷数据，下一卷重新等待有效扫描。','下一卷','本卷带尾',78,stable]
+];
+let index=0,timer;
+const buttons=events.map(([name],i)=>{
+ const b=document.createElement('button');
+ b.className='btn';b.textContent=name;b.onclick=()=>choose(i);
+ root.querySelector('.stages').append(b);return b;
+});
+// 所有事件共用同一纵轴，避免自动缩放放大稳态的小幅波动。
+function profile(rows){
+ const svg=get('profile'), w=svg.clientWidth, y=v=>14+(47-v)*15;
+ let drawing='';
+ for(const v of [46,44,42,40]){
+  drawing+='<text x="2" y="'+(y(v)+4)+'">'+v+'</text><path stroke="'+(v===42?'currentColor':'var(--rule)')+'" stroke-dasharray="'+(v===42?'3 4':'none')+'" d="M27 '+y(v)+'H'+(w-8)+'"/>';
+ }
+ if(rows)rows.forEach((row,i)=>{
+  const points=row.map((v,j)=>(28+(w-38)*j/(row.length-1))+','+y(v)).join(' ');
+  drawing+='<polyline fill="none" stroke-width="2.6" stroke-linejoin="round" stroke="'+(i?'var(--bottom)':'var(--top)')+'" stroke-dasharray="'+(i?'7 4':'none')+'" points="'+points+'"/>';
+ });
+ else drawing+='<text x="50%" y="62" text-anchor="middle">等待本卷有效扫描</text>';
+ svg.innerHTML=drawing+'<text x="27" y="147">操作侧</text><text x="50%" text-anchor="middle" y="147">中部</text><text x="98%" text-anchor="end" y="147">传动侧</text>';
+ svg.setAttribute('aria-label',rows?'上下表面示意锌重，依次为 '+rows.map(r=>r.join('、')).join(' 和 '):'暂无本卷有效扫描');
+}
+function render(){
+ const [,title,model,action,check,knife,gauge,x,rows]=events[index];
+ for(const [id,value] of Object.entries({title,model,action,check,knife,gauge,count:(index+1)+' / '+events.length}))get(id).textContent=value;
+ buttons.forEach((b,i)=>{
+  b.setAttribute('aria-pressed',String(i===index));
+  b.textContent=(i===index?'▸':'')+events[i][0];
+ });
+ get('prev').disabled=index===0;get('next').disabled=index===events.length-1;
+ get('play').textContent=timer?'Ⅱ 暂停':index===events.length-1?'↻ 重播':'▶ 播放';
+ // 新一轮调整从气刀重新选段，避免让标记看起来沿产线倒退。
+ const tag=root.querySelector('.tag');
+ tag.classList.toggle('travel',x>parseFloat(tag.getAttribute('x')) && index!==9);
+ tag.setAttribute('x',x+'%');
+ get('note').textContent='竖线标记当前关注的带钢段 · '+(rows?'曲线为'+gauge+'的示意扫描，非现场数据。':'气刀与测厚仪之间存在运输延迟。');
+ profile(rows);
+}
+function stop(){clearInterval(timer);timer=null}
+function choose(i){
+ stop();index=i;render();
+ window.openai?.setWidgetState?.({modelContent:{stage:events[i][0]},privateContent:{index:i}})?.catch(()=>{});
+}
+get('prev').onclick=()=>choose(index-1);
+get('next').onclick=()=>choose(index+1);
+get('play').onclick=()=>{
+ if(timer)return choose(index);
+ if(index===events.length-1)index=0;
+ timer=setInterval(()=>{if(++index===events.length-1)choose(index);else render()},7200);
+ render();
+};
+function restore(state){
+ const i=state?.privateContent?.index;
+ stop();index=Number.isInteger(i)&&events[i]?i:0;render();
+}
+restore(window.openai?.widgetState);
+window.addEventListener('openai:set_globals',e=>{if(e.detail?.globals?.widgetState)restore(e.detail.globals.widgetState)});
+new ResizeObserver(()=>profile(events[index][8])).observe(root);
+})();
+</script>
