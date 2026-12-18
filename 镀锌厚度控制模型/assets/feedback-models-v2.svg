@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1050" viewBox="0 0 1120 1050" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-weight="400" text-anchor="middle">
+<title>反馈控制中的模型调用关系</title>
+<desc>一次项和二次项用于调整设备位置。目标锌重修正模型根据常量和残差计算修正量，结合订单基准值和预设定余量求压。</desc>
+<rect x="2" y="2" width="1116" height="1046" rx="16" fill="#F3F8FB" stroke="#196C9F" stroke-width="3"/>
+<path d="M2 60V18Q2 2 18 2H1102Q1118 2 1118 18V60Z" fill="#163956"/>
+<text x="560" y="41" font-size="29" fill="#fff">反馈控制</text>
+<rect x="24" y="82" width="1072" height="64" rx="12" fill="#DCECF6" stroke="#BAD4E4" stroke-width="2"/>
+<text x="560" y="123" font-size="24" fill="#163956">上下表面分别取一次完整扫描的锌重曲线，剔除边部数据</text>
+<path d="M560 147V167" stroke="#455F74" stroke-width="3"/><path d="M560 175l-6 -11h12Z" fill="#455F74"/>
+<rect x="24" y="177" width="1072" height="68" rx="12" fill="#fff" stroke="#BAD4E4" stroke-width="2"/>
+<text x="560" y="221" font-size="27" fill="#196C9F">四分量分解</text>
+<path d="M270 246V271" stroke="#455F74" stroke-width="3"/><path d="M270 279l-6 -11h12Z" fill="#455F74"/>
+<path d="M810 246V271" stroke="#455F74" stroke-width="3"/><path d="M810 279l-6 -11h12Z" fill="#455F74"/>
+<rect x="24" y="281" width="472" height="370" rx="12" fill="#E7F2F9" stroke="#BAD4E4" stroke-width="2"/>
+<text x="260" y="326" font-size="26" fill="#196C9F">横向厚薄差调节</text>
+<rect x="40" y="354" width="440" height="130" rx="12" fill="#fff" stroke="#BAD4E4" stroke-width="2"/>
+<text x="260" y="391" font-size="23" fill="#196C9F">一次项 → 气刀框架调节模型</text>
+<text x="260" y="430" font-size="21" fill="#163956">根据两侧锌重差调整框架扭转角度</text>
+<text x="260" y="464" font-size="21" fill="#00786F">输出框架两端位置设定值</text>
+<rect x="40" y="500" width="440" height="130" rx="12" fill="#fff" stroke="#BAD4E4" stroke-width="2"/>
+<text x="260" y="537" font-size="23" fill="#196C9F">二次项 → 校正辊微调模型</text>
+<text x="260" y="576" font-size="21" fill="#163956">根据中部与两侧厚薄差微调辊位</text>
+<text x="260" y="610" font-size="21" fill="#00786F">输出校正辊位置修正量</text>
+<rect x="516" y="281" width="580" height="370" rx="12" fill="#E7F2F9" stroke="#BAD4E4" stroke-width="2"/>
+<text x="806" y="326" font-size="26" fill="#196C9F">目标锌重修正模型</text>
+<rect x="532" y="354" width="548" height="90" rx="12" fill="#fff" stroke="#BAD4E4" stroke-width="2"/>
+<text x="806" y="390" font-size="23" fill="#163956">常量 → 与单面控制目标比较</text>
+<text x="806" y="425" font-size="22" fill="#00786F">得到常量修正量</text>
+<rect x="532" y="460" width="548" height="90" rx="12" fill="#fff" stroke="#BAD4E4" stroke-width="2"/>
+<text x="806" y="496" font-size="23" fill="#163956">残差 → 余量控制模型</text>
+<text x="806" y="531" font-size="22" fill="#00786F">得到余量修正量，用于修正预设定余量</text>
+<text x="806" y="591" font-size="24" fill="#196C9F">目标锌重修正量</text>
+<text x="806" y="628" font-size="23" fill="#163956">＝ 常量修正量 ＋ 余量修正量</text>
+<path d="M260 652V677" stroke="#455F74" stroke-width="3"/><path d="M260 685l-6 -11h12Z" fill="#455F74"/>
+<path d="M806 652V677" stroke="#455F74" stroke-width="3"/><path d="M806 685l-6 -11h12Z" fill="#455F74"/>
+<rect x="24" y="687" width="472" height="104" rx="12" fill="#fff" stroke="#BAD4E4" stroke-width="2"/>
+<text x="260" y="728" font-size="23" fill="#00786F">按需下发框架和校正辊位置</text>
+<text x="260" y="767" font-size="22" fill="#163956">读取实际位置、带速等工况</text>
+<rect x="516" y="687" width="580" height="104" rx="12" fill="#fff" stroke="#BAD4E4" stroke-width="2"/>
+<text x="806" y="728" font-size="23" fill="#196C9F">目标锌重修正值（求压目标）</text>
+<text x="806" y="767" font-size="21" fill="#163956">＝ 订单基准值 ＋ 预设定余量 ＋ 目标锌重修正量</text>
+<path d="M260 792V817" stroke="#455F74" stroke-width="3"/><path d="M260 825l-6 -11h12Z" fill="#455F74"/>
+<path d="M806 792V817" stroke="#455F74" stroke-width="3"/><path d="M806 825l-6 -11h12Z" fill="#455F74"/>
+<rect x="24" y="827" width="1072" height="62" rx="12" fill="#00786F" stroke="#BAD4E4" stroke-width="2"/>
+<text x="560" y="867" font-size="24" fill="white">压力设定模型根据当前工况和求压目标计算上下气刀压力，校验后下发</text>
+<path d="M560 890V918" stroke="#455F74" stroke-width="3"/><path d="M560 926l-6 -11h12Z" fill="#455F74"/>
+<rect x="24" y="928" width="1072" height="88" rx="12" fill="#DCECF6" stroke="#BAD4E4" stroke-width="2"/>
+<text x="560" y="965" font-size="23" fill="#163956">对应带钢段到达测厚仪并完成一次完整扫描后，验证调节效果</text>
+<text x="560" y="998" font-size="21" fill="#196C9F">偏差在允许范围内时保持设定，持续超差时再修正</text>
+</svg>
