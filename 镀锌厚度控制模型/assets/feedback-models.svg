@@ -1,10 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="930" viewBox="0 0 1120 930" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-weight="400" text-anchor="middle">
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1002" viewBox="0 0 1120 1002" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-weight="400" text-anchor="middle">
 <title>反馈控制中的模型调用关系</title>
-<desc>反馈控制根据实测锌重曲线修正设备位置和求压目标，复用前馈控制中的厚度预测模型和压力反解模型求压。残差用于评估局部波动和欠镀风险。</desc>
-<rect x="2" y="2" width="1116" height="926" rx="16" fill="#F3F8FB" stroke="#196C9F" stroke-width="3"/>
+<desc>编号表示调节顺序，箭头表示数据传递。框架和校正辊同属第一阶段，未规定两者先后。反馈控制根据实测锌重曲线修正设备位置和求压目标，复用前馈控制中的厚度预测模型和压力反解模型求压。残差用于评估局部波动和欠镀风险。</desc>
+<rect x="2" y="2" width="1116" height="998" rx="16" fill="#F3F8FB" stroke="#196C9F" stroke-width="3"/>
 <path d="M2 60V18Q2 2 18 2H1102Q1118 2 1118 18V60Z" fill="#163956"/>
 <text x="560" y="41" font-size="29" fill="#fff">反馈控制</text>
-<g transform="translate(4 60)">
+<g font-size="22" fill="#163956">
+<rect x="28" y="75" width="1000" height="58" rx="10" fill="#FFF3DA"/>
+<text x="112" y="112" fill="#845316">调节顺序</text>
+<path d="M194 86V122M477 86V122M767 86V122" stroke="#E3C999" stroke-width="1.5"/>
+<text x="335" y="112">① 调整横向分布</text>
+<text x="622" y="112">② 修正求压目标</text>
+<text x="897" y="112">③ 求解气刀压力</text>
+</g>
+<g transform="translate(4 132)">
 <rect x="24" y="16" width="1000" height="60" rx="10" fill="#DCECF6"/>
 <path d="M180 27V65" stroke="#86AFC8" stroke-width="2"/>
 <text x="102" y="54" font-size="23" fill="#163956">控制输入</text>
@@ -25,9 +33,9 @@
 <text x="64" y="345">输出</text>
 </g>
 <g font-size="23" fill="#196C9F">
-<text x="260" y="253">气刀框架调节模型</text>
-<text x="570" y="253">校正辊微调模型</text>
-<text x="875" y="253">常量控制模型</text>
+<text x="260" y="253">① 气刀框架调节模型</text>
+<text x="570" y="253">① 校正辊微调模型</text>
+<text x="875" y="253">② 常量控制模型</text>
 </g>
 <g font-size="21" fill="#163956">
 <text x="260" y="299">带钢规格、一次项</text>
@@ -56,7 +64,7 @@
 <rect x="600" width="400" height="136" rx="10" fill="#fff" stroke="#196C9F" stroke-width="2"/>
 <g fill="#196C9F" font-size="25">
 <text x="200" y="36">厚度预测模型</text>
-<text x="800" y="36">压力反解模型</text>
+<text x="800" y="36">③ 压力反解模型</text>
 </g>
 <path d="M18 49H382M618 49H982" stroke="#C9DFEB" stroke-width="1.6"/>
 <g text-anchor="start">
