@@ -13,7 +13,7 @@
 <path d="M560 76V97" fill="none" stroke="#455F74" stroke-width="3" stroke-linejoin="round"/><path d="M0 0L-12 -6V6Z" fill="#455F74" transform="translate(560 106) rotate(90)"/>
 <text x="49" text-anchor="start" y="143" font-size="26" fill="#196C9F">预设定模型</text>
 <path d="M202 121V147" stroke="#86AFC8" stroke-width="2"/>
-<text x="227" y="142" text-anchor="start" font-size="21" fill="#455F74">预设值可通过查询历史参数表获得，也可用基于历史数据训练的神经网络预测。</text>
+<text x="227" y="142" text-anchor="start" font-size="21" fill="#455F74">神经网络 或 历史查表</text>
 <rect x="40" y="161" width="1040" height="158" rx="8" fill="#fff" stroke="#BED5E4" stroke-width="1.5"/>
 <path d="M40 213H1080M40 266H1080M122 161V319M430 161V319M644 161V319M866 161V319" stroke="#CFDFEA" stroke-width="1.6"/>
 <g fill="#455F74" font-size="21">
