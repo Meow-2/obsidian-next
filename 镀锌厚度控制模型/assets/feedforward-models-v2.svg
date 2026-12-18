@@ -20,55 +20,55 @@
 <text x="411" y="142">历史查表</text>
 </g>
 <rect x="40" y="161" width="1040" height="158" rx="8" fill="#fff" stroke="#BED5E4" stroke-width="1.5"/>
-<path d="M40 213H1080M40 266H1080M122 161V319M430 161V319M644 161V319M866 161V319" stroke="#CFDFEA" stroke-width="1.6"/>
+<path d="M40 213H1080M40 266H1080M122 161V319M392 161V319M622 161V319M852 161V319" stroke="#CFDFEA" stroke-width="1.6"/>
 <g fill="#455F74" font-size="21">
 <text x="81" y="195">模型</text>
 <text x="81" y="247">输入</text>
 <text x="81" y="300">输出</text>
 </g>
-<g transform="translate(276 0)" font-size="20" fill="#163956">
+<g transform="translate(257 0)" font-size="20" fill="#163956">
 <text y="195" font-size="23" fill="#196C9F">高度预设定模型</text>
 <text y="247">规格、订单锌重、带速、气源</text>
 <text y="300">气刀高度设定值</text>
 <path d="M0 320V361" stroke="#455F74" stroke-width="3"/><path d="M0 371l-6 -12h12Z" fill="#455F74"/>
 </g>
-<g transform="translate(537 0)" font-size="20" fill="#163956">
+<g transform="translate(507 0)" font-size="20" fill="#163956">
 <text y="195" font-size="23" fill="#196C9F">刀距预设定模型</text>
 <text y="247">规格、订单锌重、气源</text>
 <text y="300">上、下气刀初始刀距</text>
 <path d="M0 320V361" stroke="#455F74" stroke-width="3"/><path d="M0 371l-6 -12h12Z" fill="#455F74"/>
 </g>
-<g transform="translate(755 0)" font-size="20" fill="#163956">
+<g transform="translate(737 0)" font-size="20" fill="#163956">
 <text y="195" font-size="23" fill="#196C9F">校正辊预设定模型</text>
 <text y="247">规格、订单锌重、气源</text>
 <text y="300">校正辊初始位置</text>
 <path d="M0 320V361" stroke="#455F74" stroke-width="3"/><path d="M0 371l-6 -12h12Z" fill="#455F74"/>
 </g>
-<g transform="translate(973 0)" font-size="20" fill="#163956">
+<g transform="translate(966 0)" font-size="20" fill="#163956">
 <text y="195" font-size="23" fill="#196C9F">余量预设定模型</text>
 <text y="247">规格、订单锌重、气源</text>
 <text y="300">上、下表面锌重余量</text>
 <path d="M0 320V361" stroke="#455F74" stroke-width="3"/><path d="M0 371l-6 -12h12Z" fill="#455F74"/>
 </g>
 </g>
-<rect x="24" y="433" width="808" height="122" rx="12" fill="#fff" stroke="#BAD4E4" stroke-width="2"/>
-<text x="428" y="469" font-size="25" fill="#00786F">换卷时按需下发高度、刀距和校正辊位置设定值</text>
-<text x="428" y="506" font-size="22" fill="#163956">生产中每个周期判断带速变化幅度</text>
-<text x="428" y="537" font-size="22" fill="#163956">大幅变速时调用高度预设定模型，微小扰动时保持原高度</text>
-<rect x="850" y="433" width="246" height="122" rx="12" fill="#DCECF6" stroke="#BAD4E4" stroke-width="2"/>
-<text x="973" y="468" font-size="20" fill="#163956">订单基准值＋预设定余量</text>
-<text x="973" y="504" font-size="21" fill="#163956">按配置叠加上卷的</text>
-<text x="973" y="536" font-size="21" fill="#196C9F">目标锌重修正量</text>
-<path d="M428 556V579" stroke="#455F74" stroke-width="3"/><path d="M428 587l-6 -11h12Z" fill="#455F74"/>
-<path d="M973 556V579" stroke="#455F74" stroke-width="3"/><path d="M973 587l-6 -11h12Z" fill="#455F74"/>
+<rect x="24" y="433" width="794" height="122" rx="12" fill="#fff" stroke="#BAD4E4" stroke-width="2"/>
+<text x="421" y="469" font-size="25" fill="#00786F">换卷时按需下发高度、刀距和校正辊位置设定值</text>
+<text x="421" y="506" font-size="22" fill="#163956">生产中每个周期判断带速变化幅度</text>
+<text x="421" y="537" font-size="22" fill="#163956">大幅变速时调用高度预设定模型，微小扰动时保持原高度</text>
+<rect x="836" y="433" width="260" height="122" rx="12" fill="#DCECF6" stroke="#BAD4E4" stroke-width="2"/>
+<text x="966" y="468" font-size="20" fill="#163956">订单基准值＋预设定余量</text>
+<text x="966" y="504" font-size="21" fill="#163956">按配置叠加上卷的</text>
+<text x="966" y="536" font-size="21" fill="#196C9F">目标锌重修正量</text>
+<path d="M421 556V579" stroke="#455F74" stroke-width="3"/><path d="M421 587l-6 -11h12Z" fill="#455F74"/>
+<path d="M966 556V579" stroke="#455F74" stroke-width="3"/><path d="M966 587l-6 -11h12Z" fill="#455F74"/>
 <rect x="24" y="589" width="1072" height="305" rx="12" fill="#E7F2F9" stroke="#BAD4E4" stroke-width="2"/>
 <text x="560" y="632" font-size="28" fill="#196C9F">压力设定模型（两种方案任选其一）</text>
 <text x="560" y="669" font-size="23" fill="#163956">输入上下表面目标锌重及当前工况（带钢规格、带速、气源、设备实际位置等）</text>
 <rect x="40" y="691" width="510" height="186" rx="12" fill="#fff" stroke="#BAD4E4" stroke-width="2"/>
 <text x="295" y="730" font-size="24" fill="#196C9F">厚度预测模型 ＋ 压力反解模型</text>
 <g font-size="21" fill="#163956">
-<text x="295" y="765">从当前压力开始试算</text>
-<text x="295" y="795">厚度预测模型根据工况和试算压力预测锌重</text>
+<text x="295" y="765">从当前压力开始试算，采用神经网络预测锌重</text>
+<text x="295" y="795">厚度预测模型的输入为当前工况和试算压力</text>
 <text x="295" y="825">压力反解模型根据预测锌重与目标的偏差</text>
 <text x="295" y="855">用二分法更新试算压力，直至锌重接近目标</text>
 </g>
