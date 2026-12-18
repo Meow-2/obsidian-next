@@ -55,7 +55,7 @@
 <rect width="400" height="136" rx="10" fill="#fff" stroke="#196C9F" stroke-width="2"/>
 <rect x="600" width="400" height="136" rx="10" fill="#fff" stroke="#196C9F" stroke-width="2"/>
 <g fill="#196C9F" font-size="25">
-<text x="200" y="36">厚度预测模型</text>
+<text x="137" y="34">厚度预测模型</text><rect x="229" y="9" width="110" height="32" rx="6" fill="#196C9F"/><text x="284" y="33" font-size="21" fill="#fff">神经网络</text>
 <text x="748" y="34">压力反解模型</text><rect x="840" y="9" width="88" height="32" rx="6" fill="#196C9F"/><text x="884" y="33" font-size="21" fill="#fff">二分法</text>
 </g>
 <path d="M18 49H382M618 49H982" stroke="#C9DFEB" stroke-width="1.6"/>
