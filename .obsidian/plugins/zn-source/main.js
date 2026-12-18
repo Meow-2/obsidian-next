@@ -41,7 +41,7 @@ module.exports = class ZincSource extends Plugin {
         };
 
         this.registerObsidianProtocolHandler('zn-source', async ({ id }) => {
-            if (typeof id !== 'string' || !/^d\d+p\d+$/.test(id)) return;
+            if (typeof id !== 'string' || !/^(?:d\d+p\d+|web\d+)$/.test(id)) return;
             let entries;
             try {
                 targets ??= fs.readFile(path.join(dir, 'targets.json'), 'utf8').then(JSON.parse);
@@ -56,13 +56,13 @@ module.exports = class ZincSource extends Plugin {
                 new Notice('未找到对应的镀锌资料');
                 return;
             }
-            const { pdf } = entries[id];
-            if (pdf) {
-                // Edge 独立打开 PDF，浏览器生命周期不占用 Word 定位队列。
+            const { pdf, web } = entries[id];
+            if (pdf || web) {
+                // 仅打开定位表中固定的 PDF 页或网页原句，避免默认浏览器丢失文本定位。
                 pendingWordId = undefined;
                 execFile('C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
-                    [pdf], { windowsHide: true }, error => {
-                        if (error && !unloaded) new Notice('无法打开 PDF，请检查 Edge 和原文件路径。');
+                    [pdf || web], { windowsHide: false }, error => {
+                        if (error && !unloaded) new Notice('无法打开出处，请检查 Edge 和来源地址。');
                     });
                 return;
             }
@@ -70,3 +70,4 @@ module.exports = class ZincSource extends Plugin {
         });
     }
 };
+
