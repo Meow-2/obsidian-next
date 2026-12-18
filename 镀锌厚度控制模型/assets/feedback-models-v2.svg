@@ -8,18 +8,20 @@
 <text x="560" y="123" font-size="24" fill="#163956">上下表面分别取一次完整扫描的锌重曲线，剔除边部数据</text>
 <path d="M560 147V167" stroke="#455F74" stroke-width="3"/><path d="M560 175l-6 -11h12Z" fill="#455F74"/>
 <rect x="24" y="177" width="1072" height="68" rx="12" fill="#fff" stroke="#BAD4E4" stroke-width="2"/>
-<text x="560" y="221" font-size="27" fill="#196C9F">四分量分解</text>
-<path d="M270 246V271" stroke="#455F74" stroke-width="3"/><path d="M270 279l-6 -11h12Z" fill="#455F74"/>
-<path d="M810 246V271" stroke="#455F74" stroke-width="3"/><path d="M810 279l-6 -11h12Z" fill="#455F74"/>
+<text x="166" y="221" font-size="27" fill="#196C9F">四分量分解</text>
+<path d="M300 190V232" stroke="#BAD4E4" stroke-width="2"/>
+<text x="698" y="219" font-size="22" fill="#163956">两类偏差并存时，先改善横向分布，再判断是否需要修正整面锌重</text>
+<path d="M260 246V271" stroke="#455F74" stroke-width="3"/><path d="M260 279l-6 -11h12Z" fill="#455F74"/>
+<path d="M806 246V271" stroke="#455F74" stroke-width="3"/><path d="M806 279l-6 -11h12Z" fill="#455F74"/>
 <rect x="24" y="281" width="472" height="370" rx="12" fill="#E7F2F9" stroke="#BAD4E4" stroke-width="2"/>
 <text x="260" y="326" font-size="26" fill="#196C9F">横向厚薄差调节</text>
 <rect x="40" y="354" width="440" height="130" rx="12" fill="#fff" stroke="#BAD4E4" stroke-width="2"/>
-<text x="260" y="391" font-size="23" fill="#196C9F">一次项 → 气刀框架调节模型</text>
-<text x="260" y="430" font-size="21" fill="#163956">根据两侧锌重差调整框架扭转角度</text>
+<text x="260" y="391" font-size="23" fill="#196C9F">气刀框架调节模型</text>
+<text x="260" y="430" font-size="21" fill="#163956">输入带钢规格和一次项（两侧厚薄差）</text>
 <text x="260" y="464" font-size="21" fill="#00786F">输出框架两端位置设定值</text>
 <rect x="40" y="500" width="440" height="130" rx="12" fill="#fff" stroke="#BAD4E4" stroke-width="2"/>
-<text x="260" y="537" font-size="23" fill="#196C9F">二次项 → 校正辊微调模型</text>
-<text x="260" y="576" font-size="21" fill="#163956">根据中部与两侧厚薄差微调辊位</text>
+<text x="260" y="537" font-size="23" fill="#196C9F">校正辊微调模型</text>
+<text x="260" y="576" font-size="21" fill="#163956">输入带钢规格和二次项（中部与两侧差异）</text>
 <text x="260" y="610" font-size="21" fill="#00786F">输出校正辊位置修正量</text>
 <rect x="516" y="281" width="580" height="370" rx="12" fill="#E7F2F9" stroke="#BAD4E4" stroke-width="2"/>
 <text x="806" y="326" font-size="26" fill="#196C9F">目标锌重修正模型</text>
@@ -34,7 +36,7 @@
 <path d="M260 652V677" stroke="#455F74" stroke-width="3"/><path d="M260 685l-6 -11h12Z" fill="#455F74"/>
 <path d="M806 652V677" stroke="#455F74" stroke-width="3"/><path d="M806 685l-6 -11h12Z" fill="#455F74"/>
 <rect x="24" y="687" width="472" height="104" rx="12" fill="#fff" stroke="#BAD4E4" stroke-width="2"/>
-<text x="260" y="728" font-size="23" fill="#00786F">按需下发框架和校正辊位置</text>
+<text x="260" y="728" font-size="23" fill="#00786F">按需下发框架和校正辊位置设定值</text>
 <text x="260" y="767" font-size="22" fill="#163956">读取实际位置、带速等工况</text>
 <rect x="516" y="687" width="580" height="104" rx="12" fill="#fff" stroke="#BAD4E4" stroke-width="2"/>
 <text x="806" y="728" font-size="23" fill="#196C9F">目标锌重修正值（求压目标）</text>
@@ -42,9 +44,11 @@
 <path d="M260 792V817" stroke="#455F74" stroke-width="3"/><path d="M260 825l-6 -11h12Z" fill="#455F74"/>
 <path d="M806 792V817" stroke="#455F74" stroke-width="3"/><path d="M806 825l-6 -11h12Z" fill="#455F74"/>
 <rect x="24" y="827" width="1072" height="62" rx="12" fill="#00786F" stroke="#BAD4E4" stroke-width="2"/>
-<text x="560" y="867" font-size="24" fill="white">压力设定模型根据当前工况和求压目标计算上下气刀压力，校验后下发</text>
+<text x="560" y="867" font-size="24" fill="white">调用前馈压力设定模型，根据当前工况和两面求压目标计算上下气刀压力，校验后下发</text>
 <path d="M560 890V918" stroke="#455F74" stroke-width="3"/><path d="M560 926l-6 -11h12Z" fill="#455F74"/>
 <rect x="24" y="928" width="1072" height="88" rx="12" fill="#DCECF6" stroke="#BAD4E4" stroke-width="2"/>
 <text x="560" y="965" font-size="23" fill="#163956">对应带钢段到达测厚仪并完成一次完整扫描后，验证调节效果</text>
 <text x="560" y="998" font-size="21" fill="#196C9F">偏差在允许范围内时保持设定，持续超差时再修正</text>
+<path d="M1097 972H1108V114H1099" fill="none" stroke="#196C9F" stroke-width="2.5"/>
+<path d="M1097 114l9 -5v10Z" fill="#196C9F"/>
 </svg>
