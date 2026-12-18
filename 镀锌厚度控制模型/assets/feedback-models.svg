@@ -42,9 +42,9 @@
 <text x="160" y="528" font-size="25" fill="#196C9F">常量控制模型</text>
 <path d="M295 492V546M664 492V546" fill="none" stroke="#BAD4E4" stroke-width="1.6" stroke-linejoin="round"/>
 <text x="480" y="508" font-size="19" fill="#455F74">输入</text>
-<text x="480" y="539" font-size="22" fill="#163956">常量、当前目标锌重</text>
+<text x="480" y="539" font-size="22" fill="#163956">实测常量项、当前目标锌重</text>
 <text x="844" y="508" font-size="19" fill="#455F74">输出</text>
-<text x="844" y="539" font-size="22" fill="#163956">本轮修正后的求压目标</text>
+<text x="844" y="539" font-size="22" fill="#163956">修正后的目标锌重</text>
 <path d="M824 559v20" fill="none" stroke="#455F74" stroke-width="3" stroke-linejoin="round"/>
 <path d="M819 578l5 9 5 -9" fill="none" stroke="#455F74" stroke-width="3" stroke-linejoin="round"/>
 <g transform="translate(24 590)">
@@ -64,7 +64,7 @@
 <text x="80" y="124">上下表面预测锌重</text>
 <text x="620" y="82" fill="#455F74">输入</text>
 <text x="680" y="72">当前工况</text>
-<text x="680" y="96">上下表面目标锌重</text>
+<text x="680" y="96">修正后的目标锌重</text>
 <text x="620" y="124" fill="#455F74">输出</text>
 <text x="680" y="124">上下气刀压力设定值</text>
 </g>
@@ -75,7 +75,7 @@
 <text x="500" y="123">下一次试算压力</text>
 </g>
 <path d="M800 137V182m-5 -9 5 9 5 -9" fill="none" stroke="#455F74" stroke-width="3"/>
-<text x="780" y="168" text-anchor="end" font-size="21" fill="#455F74">预测锌重接近目标且压力未超限</text>
+<text x="780" y="168" text-anchor="end" font-size="21" fill="#455F74">预测锌重接近修正后的目标且压力未超限</text>
 <rect y="185" width="1000" height="60" rx="10" fill="#00786F"/>
 <path d="M232 197V233" stroke="#71B8B2" stroke-width="1.5"/>
 <text x="116" y="224" font-size="24" fill="#fff">控制输出 · 压力</text>
