@@ -4,13 +4,40 @@
 
 > 点击**字段名**定位 Excel 表头，点击**示例值**定位该点位或所属任务的单元格。“留空”也可点击。
 
-| 处理方式 | 填写原则 |
-| --- | --- |
-| <span style="background:rgba(var(--color-cyan-rgb),.12);color:var(--text-normal);font-size:.86em;font-weight:600;letter-spacing:.04em;padding:.14em .55em;border-radius:.34em;white-space:nowrap">直接共用</span> | 来源值原样使用，字段名可以不同。 |
-| <span style="background:rgba(var(--color-purple-rgb),.12);color:var(--text-normal);font-size:.86em;font-weight:600;letter-spacing:.04em;padding:.14em .55em;border-radius:.34em;white-space:nowrap">需要转换</span> | 由来源字段按规则生成，避免重复手填。 |
-| <span style="background:rgba(var(--color-blue-rgb),.12);color:var(--text-normal);font-size:.86em;font-weight:600;letter-spacing:.04em;padding:.14em .55em;border-radius:.34em;white-space:nowrap">单独配置</span> | 由所属平台或业务规则决定，可保留默认值或按需留空。 |
+| 处理方式                                                                                                                                                                                                            | 填写原则                      |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| <span style="background:rgba(var(--color-cyan-rgb),.12);color:var(--text-normal);font-size:.86em;font-weight:600;letter-spacing:.04em;padding:.14em .55em;border-radius:.34em;white-space:nowrap">直接共用</span>   | 来源值原样使用，字段名可以不同。          |
+| <span style="background:rgba(var(--color-purple-rgb),.12);color:var(--text-normal);font-size:.86em;font-weight:600;letter-spacing:.04em;padding:.14em .55em;border-radius:.34em;white-space:nowrap">需要转换</span> | 由来源字段按规则生成，避免重复手填。        |
+| <span style="background:rgba(var(--color-blue-rgb),.12);color:var(--text-normal);font-size:.86em;font-weight:600;letter-spacing:.04em;padding:.14em .55em;border-radius:.34em;white-space:nowrap">单独配置</span>   | 由所属平台或业务规则决定，可保留默认值或按需留空。 |
 
-建议每台采集器导出一个工作簿，分「任务」和「点位」两张表，按机组代码、PLC 代码和原主题关联。
+## 一个 Excel 文件，靠主题把点位分到各个任务
+
+建议每台采集器只导出一个 Excel 文件，里面放两张工作表。**两张表只用主题关联**，不需要再比对机组代码或 PLC 代码。下面以 CP1 中央段的两个任务为例。
+
+### Sheet 1　任务配置
+
+每个任务填一行。同一份文件里，每个主题只能对应一个任务。
+
+| [任务名](obsidian://zn-source?id=x1A) | [主题](obsidian://zn-source?id=x1B) | [消息格式](obsidian://zn-source?id=x1C) | [扫描周期(ms)](obsidian://zn-source?id=x1E) |
+| --- | --- | --- | --- |
+| [总览](obsidian://zn-source?id=x1Aspeed) | [plc2-mpsp/overview](obsidian://zn-source?id=x1Bspeed) | [字典格式](obsidian://zn-source?id=x1Cspeed) | [1000](obsidian://zn-source?id=x1Espeed) |
+| [抛丸机](obsidian://zn-source?id=x1Ablast) | [plc2-mpsp/bls](obsidian://zn-source?id=x1Bblast) | [字典格式](obsidian://zn-source?id=x1Cblast) | [1000](obsidian://zn-source?id=x1Eblast) |
+
+### Sheet 2　点位配置
+
+把各任务的点位合到一张表，每个点位填一行。新增「所属主题」列，直接复制第一张表中对应任务的「主题」。同一个主题可以重复出现在多个点位上。
+
+| 所属主题（新增） | [位号](obsidian://zn-source?id=x3A) | [名称](obsidian://zn-source?id=x3H) | [类型](obsidian://zn-source?id=x3C) |
+| --- | --- | --- | --- |
+| [plc2-mpsp/overview](obsidian://zn-source?id=x1Bspeed) | [center_speed_pv](obsidian://zn-source?id=x3Aspeed) | [中央段速度实际值](obsidian://zn-source?id=x3Hspeed) | [REAL](obsidian://zn-source?id=x3Cspeed) |
+| [plc2-mpsp/overview](obsidian://zn-source?id=x1Bspeed) | [center_status](obsidian://zn-source?id=x3Astatus) | [中央段状态](obsidian://zn-source?id=x3Hstatus) | [INT](obsidian://zn-source?id=x3Cstatus) |
+| [plc2-mpsp/bls](obsidian://zn-source?id=x1Bblast) | [chamber1_ramming_head1_current](obsidian://zn-source?id=x7Ablast) | [舱室1抛头1电流](obsidian://zn-source?id=x7Hblast) | [INT](obsidian://zn-source?id=x7Cblast) |
+
+前两行的所属主题都是 `plc2-mpsp/overview`，所以“中央段速度实际值”和“中央段状态”都归到**总览**。第三行的主题是 `plc2-mpsp/bls`，所以“舱室1抛头1电流”归到**抛丸机**。
+
+按这个方案，多维度平台只需导入一次文件，先创建任务，再按主题分配点位。主题重复定义或找不到对应任务时，提示具体行号。
+
+> 以上是建议的合表格式。点击“所属主题”列的值可查看原任务表中的主题，其余链接指向现有模板。
 
 ## 1. 采集器任务 → 多维度消息
 

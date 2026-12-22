@@ -15,6 +15,10 @@
     "speed": {
       "field": "B",
       "value": "plc2-mpsp/overview"
+    },
+    "blast": {
+      "field": "B",
+      "value": "plc2-mpsp/bls"
     }
   },
   "x2": {
@@ -62,6 +66,10 @@
     "speed": {
       "field": "A",
       "value": "center_speed_pv"
+    },
+    "status": {
+      "field": "A",
+      "value": "center_status"
     }
   },
   "x4": {
@@ -125,6 +133,31 @@
     "speed": {
       "field": "I",
       "value": "/aygg_plan/cp1/base/center_speed_pv"
+    }
+  },
+  "x7": {
+    "path": "D:\\project\\work\\aygg\\converter\\station\\1-1#常化酸洗[CP1]\\1-1#常化酸洗[CP1]数采点位\\采集器\\2-中央段[plc2-mpsp][172.16.10.12][1500][0][1]\\2-中央段-抛丸机[plc2-mpsp][bls].xlsx",
+    "sheet": "抛丸机",
+    "fields": {
+      "A": "位号",
+      "B": "地址",
+      "C": "类型",
+      "D": "触发条件",
+      "E": "筛选条件",
+      "F": "启用",
+      "G": "描述",
+      "H": "名称",
+      "I": "值类型",
+      "J": "单位",
+      "K": "图纸位号",
+      "L": "虚拟点",
+      "M": "忽略存储",
+      "N": "唯一键",
+      "O": "计算脚本"
+    },
+    "blast": {
+      "field": "A",
+      "value": "chamber1_ramming_head1_current"
     }
   }
 }
