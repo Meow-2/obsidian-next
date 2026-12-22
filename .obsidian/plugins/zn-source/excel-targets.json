@@ -161,7 +161,7 @@
     }
   },
   "x8": {
-    "path": "D:\\project\\work\\aygg\\converter\\outputs\\01a29b3e-8a99-7680-a832-6f0ccbd4ce74\\单采集器多PLC配置示例.xlsx",
+    "path": "D:\\project\\work\\aygg\\converter\\outputs\\01a29b3e-8a99-7680-a832-6f0ccbd4ce74\\单采集器多PLC配置示例（三表版）.xlsx",
     "sheet": "任务配置",
     "fields": {
       "A": "PLC 名称",
@@ -188,7 +188,7 @@
     }
   },
   "x9": {
-    "path": "D:\\project\\work\\aygg\\converter\\outputs\\01a29b3e-8a99-7680-a832-6f0ccbd4ce74\\单采集器多PLC配置示例.xlsx",
+    "path": "D:\\project\\work\\aygg\\converter\\outputs\\01a29b3e-8a99-7680-a832-6f0ccbd4ce74\\单采集器多PLC配置示例（三表版）.xlsx",
     "sheet": "点位配置",
     "fields": {
       "A": "所属主题",
@@ -215,6 +215,19 @@
     "exit": {
       "field": "B",
       "value": "exit_status"
+    }
+  },
+  "x0": {
+    "path": "D:\\project\\work\\aygg\\converter\\outputs\\01a29b3e-8a99-7680-a832-6f0ccbd4ce74\\单采集器多PLC配置示例（三表版）.xlsx",
+    "sheet": "采集器信息",
+    "fields": {
+      "A": "名称",
+      "B": "类型",
+      "C": "管理地址"
+    },
+    "collector": {
+      "field": "A",
+      "value": "1#常化酸洗CP1采集器"
     }
   }
 }

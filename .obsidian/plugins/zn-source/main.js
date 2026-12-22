@@ -43,7 +43,7 @@ module.exports = class ZincSource extends Plugin {
         };
 
         this.registerObsidianProtocolHandler('zn-source', async ({ id }) => {
-            if (typeof id === 'string' && /^x[1-9][A-Z](?:speed|status|blast|entry|exit)?$/.test(id)) return openOffice(id);
+            if (typeof id === 'string' && /^x(?:[1-9][A-Z](?:speed|status|blast|entry|exit)?|0[A-C](?:collector)?)$/.test(id)) return openOffice(id);
             if (typeof id !== 'string' || !/^(?:d\d+p\d+|web\d+)$/.test(id)) return;
             let entries;
             try {

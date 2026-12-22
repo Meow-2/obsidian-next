@@ -8,9 +8,15 @@
 | <span style="background:rgba(var(--color-purple-rgb),.12);color:var(--text-normal);font-size:.86em;font-weight:600;letter-spacing:.04em;padding:.14em .55em;border-radius:.34em;white-space:nowrap">需要转换</span> | 由来源字段按规则生成，避免重复手填。        |
 | <span style="background:rgba(var(--color-blue-rgb),.12);color:var(--text-normal);font-size:.86em;font-weight:600;letter-spacing:.04em;padding:.14em .55em;border-radius:.34em;white-space:nowrap">单独配置</span>   | 由所属平台或业务规则决定，可保留默认值或按需留空。 |
 
-## 导入前先选定采集器
+## 采集器信息由导出文件提供
 
-多维度的层级为 **采集器 → 消息 → 点位**。采集器的名称、类型和管理地址在平台上单独配置。建议导入时选定一次，整份文件的消息都挂到该采集器下。任务表中的 PLC 名称用于区分它连接的各个 PLC。
+第一张表「采集器信息」由采集器自动填写，每份文件只有一条采集器记录。
+
+| [名称](obsidian://zn-source?id=x0A) | [类型](obsidian://zn-source?id=x0B) | [管理地址](obsidian://zn-source?id=x0C) |
+| --- | --- | --- |
+| [1#常化酸洗CP1采集器](obsidian://zn-source?id=x0Acollector) | [自研PLC](obsidian://zn-source?id=x0Bcollector) | [http://172.16.202.12:1888](obsidian://zn-source?id=x0Ccollector) |
+
+多维度读取这条记录，确定全部消息所属的采集器。第二张表「任务配置」用 PLC 名称区分连接的设备，第三张表「点位配置」只通过主题关联任务。
 
 采集器配置及合表示例见 [[多 PLC 采集器任务与点位合并导出及多维度批量导入方案]]。
 
@@ -104,7 +110,7 @@
 
 ## 4. 批量导入与删除
 
-- 建议支持一次导入所选采集器下的全部消息和点位，树结构单次至少容纳 7,918 个点。导入前检查任务关联、[唯一键](obsidian://zn-source?id=x5D) 冲突和 [路径](obsidian://zn-source?id=x5C) 重复。
+- 建议支持一次导入同一采集器下的全部消息和点位，树结构单次至少容纳 7,918 个点。导入前检查任务关联、[唯一键](obsidian://zn-source?id=x5D) 冲突和 [路径](obsidian://zn-source?id=x5C) 重复。
 - 多选删除时显示所选点数及关联的转发任务，确认后再删除。
 
 原始建议见 [[多维度平台优化]]。
