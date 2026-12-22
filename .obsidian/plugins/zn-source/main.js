@@ -4,8 +4,8 @@ const { execFile } = require('child_process');
 const path = require('path');
 const fs = require('fs/promises');
 
-// Word 被对话框阻塞时限制辅助进程的等待时间，不关闭用户的 Word。
-const WORD_TIMEOUT_MS = 30000;
+// Office 被对话框阻塞时限制辅助进程的等待时间，不关闭用户的 Office。
+const OFFICE_TIMEOUT_MS = 30000;
 
 module.exports = class ZincSource extends Plugin {
     onload() {
@@ -13,34 +13,37 @@ module.exports = class ZincSource extends Plugin {
         // 缓存首次点击的读取任务，连点时共享一次读取。读取失败后允许下次重试。
         let targets;
         let unloaded = false;
-        let activeWordId;
-        let pendingWordId;
+        let activeOfficeId;
+        let pendingOfficeId;
         this.register(() => {
             unloaded = true;
-            pendingWordId = undefined;
+            pendingOfficeId = undefined;
         });
 
         // 每次只运行一个定位进程。忙时仅保留最后点击的目标，避免积压过时的跳转。
-        const openWord = id => {
-            if (activeWordId) {
-                pendingWordId = id === activeWordId ? undefined : id;
+        const openOffice = id => {
+            if (activeOfficeId) {
+                pendingOfficeId = id === activeOfficeId ? undefined : id;
                 return;
             }
-            activeWordId = id;
-            const args = ['-NoProfile', '-NonInteractive', '-File', path.join(dir, 'locate.ps1'), '-Id', id];
+            activeOfficeId = id;
+            const excel = id.startsWith('x');
+            const args = ['-NoProfile', '-NonInteractive', '-File', path.join(dir, excel ? 'locate-excel.ps1' : 'locate.ps1'), '-Id', id];
             execFile('C:\\Program Files\\PowerShell\\7\\pwsh.exe', args,
-                { windowsHide: true, timeout: WORD_TIMEOUT_MS }, error => {
-                    activeWordId = undefined;
+                { windowsHide: true, timeout: OFFICE_TIMEOUT_MS }, error => {
+                    activeOfficeId = undefined;
                     if (unloaded) return;
-                    if (error) new Notice(error.killed ? 'Word 定位超时，请检查是否有待处理的对话框。'
+                    if (error) new Notice(error.killed ? 'Office 定位超时，请检查是否有待处理的对话框。'
+                        : excel ? 'Excel 定位失败，请检查模板路径、工作表、表头和示例行是否存在且唯一。'
                         : '出处定位失败，请检查原文件路径和段落内容。', 6500);
-                    const next = pendingWordId;
-                    pendingWordId = undefined;
-                    if (next) openWord(next);
+                    const next = pendingOfficeId;
+                    pendingOfficeId = undefined;
+                    if (next) openOffice(next);
                 });
         };
 
         this.registerObsidianProtocolHandler('zn-source', async ({ id }) => {
+            if (typeof id === 'string' && /^x[1-6][A-Z](?:speed)?$/.test(id)) return openOffice(id);
             if (typeof id !== 'string' || !/^(?:d\d+p\d+|web\d+)$/.test(id)) return;
             let entries;
             try {
@@ -59,14 +62,14 @@ module.exports = class ZincSource extends Plugin {
             const { pdf, web } = entries[id];
             if (pdf || web) {
                 // 仅打开定位表中固定的 PDF 页或网页原句，避免默认浏览器丢失文本定位。
-                pendingWordId = undefined;
+                pendingOfficeId = undefined;
                 execFile('C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
                     [pdf || web], { windowsHide: false }, error => {
                         if (error && !unloaded) new Notice('无法打开出处，请检查 Edge 和来源地址。');
                     });
                 return;
             }
-            openWord(id);
+            openOffice(id);
         });
     }
 };
