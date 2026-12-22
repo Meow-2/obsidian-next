@@ -11,6 +11,10 @@
       "F": "初始发送",
       "G": "回写",
       "H": "状态"
+    },
+    "speed": {
+      "field": "B",
+      "value": "plc2-mpsp/overview"
     }
   },
   "x2": {
@@ -29,6 +33,10 @@
       "J": "存时序库",
       "K": "保存时长",
       "L": "存储表名"
+    },
+    "speed": {
+      "field": "B",
+      "value": "cp1/plc2-mpsp/overview"
     }
   },
   "x3": {
@@ -50,6 +58,10 @@
       "M": "忽略存储",
       "N": "唯一键",
       "O": "计算脚本"
+    },
+    "speed": {
+      "field": "A",
+      "value": "center_speed_pv"
     }
   },
   "x4": {
@@ -67,6 +79,10 @@
       "I": "单位",
       "J": "图纸位号",
       "K": "计算脚本"
+    },
+    "speed": {
+      "field": "F",
+      "value": "cp1_plc2_mpsp_overview_center_speed_pv"
     }
   },
   "x5": {
@@ -82,6 +98,10 @@
       "G": "属性1",
       "H": "属性2",
       "I": "静态信息"
+    },
+    "speed": {
+      "field": "C",
+      "value": "/aygg_plan/cp1/base/center_speed_pv"
     }
   },
   "x6": {
@@ -101,6 +121,10 @@
       "K": "单位",
       "L": "备注",
       "M": "是否覆盖数据"
+    },
+    "speed": {
+      "field": "I",
+      "value": "/aygg_plan/cp1/base/center_speed_pv"
     }
   }
 }
