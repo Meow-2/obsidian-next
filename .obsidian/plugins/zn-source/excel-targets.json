@@ -159,5 +159,62 @@
       "field": "A",
       "value": "chamber1_ramming_head1_current"
     }
+  },
+  "x8": {
+    "path": "D:\\project\\work\\aygg\\converter\\outputs\\01a29b3e-8a99-7680-a832-6f0ccbd4ce74\\单采集器多PLC配置示例.xlsx",
+    "sheet": "任务配置",
+    "fields": {
+      "A": "PLC 名称",
+      "B": "任务名",
+      "C": "主题",
+      "D": "消息格式",
+      "E": "扫描周期(ms)"
+    },
+    "entry": {
+      "field": "C",
+      "value": "plc1-mese/overview"
+    },
+    "speed": {
+      "field": "C",
+      "value": "plc2-mpsp/overview"
+    },
+    "blast": {
+      "field": "C",
+      "value": "plc2-mpsp/bls"
+    },
+    "exit": {
+      "field": "C",
+      "value": "plc3-mxsx/overview"
+    }
+  },
+  "x9": {
+    "path": "D:\\project\\work\\aygg\\converter\\outputs\\01a29b3e-8a99-7680-a832-6f0ccbd4ce74\\单采集器多PLC配置示例.xlsx",
+    "sheet": "点位配置",
+    "fields": {
+      "A": "所属主题",
+      "B": "位号",
+      "C": "名称",
+      "D": "类型"
+    },
+    "entry": {
+      "field": "B",
+      "value": "entry_status"
+    },
+    "speed": {
+      "field": "B",
+      "value": "center_speed_pv"
+    },
+    "status": {
+      "field": "B",
+      "value": "center_status"
+    },
+    "blast": {
+      "field": "B",
+      "value": "chamber1_ramming_head1_current"
+    },
+    "exit": {
+      "field": "B",
+      "value": "exit_status"
+    }
   }
 }
