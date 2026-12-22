@@ -74,22 +74,7 @@
 | <span style="background:rgba(var(--color-blue-rgb),.12);color:var(--text-normal);font-size:.86em;font-weight:600;letter-spacing:.04em;padding:.14em .55em;border-radius:.34em;white-space:nowrap">单独配置</span> | 多维度 | [忽略存储](obsidian://zn-source?id=x4E) | [留空](obsidian://zn-source?id=x4Espeed) | 按存储策略配置。 |
 | <span style="background:rgba(var(--color-blue-rgb),.12);color:var(--text-normal);font-size:.86em;font-weight:600;letter-spacing:.04em;padding:.14em .55em;border-radius:.34em;white-space:nowrap">单独配置</span> | 多维度 | [图纸位号](obsidian://zn-source?id=x4J) | [留空](obsidian://zn-source?id=x4Jspeed) | 按图纸标识填写。 |
 
-## 3. 多维度点位 → 生产计划树
-
-| 处理方式 | 多维度字段名 | 来源示例值 | 树节点字段名 | 目标示例值 |
-| --- | --- | --- | --- | --- |
-| <span style="background:rgba(var(--color-cyan-rgb),.12);color:var(--text-normal);font-size:.86em;font-weight:600;letter-spacing:.04em;padding:.14em .55em;border-radius:.34em;white-space:nowrap">直接共用</span> | [唯一键](obsidian://zn-source?id=x4F) | [cp1_plc2_mpsp_overview_center_speed_pv](obsidian://zn-source?id=x4Fspeed) | [唯一键](obsidian://zn-source?id=x5D) | [cp1_plc2_mpsp_overview_center_speed_pv](obsidian://zn-source?id=x5Dspeed) |
-| <span style="background:rgba(var(--color-cyan-rgb),.12);color:var(--text-normal);font-size:.86em;font-weight:600;letter-spacing:.04em;padding:.14em .55em;border-radius:.34em;white-space:nowrap">直接共用</span> | [名称](obsidian://zn-source?id=x4C) | [中央段速度实际值](obsidian://zn-source?id=x4Cspeed) | [名称](obsidian://zn-source?id=x5B) | [中央段速度实际值](obsidian://zn-source?id=x5Bspeed) |
-| <span style="background:rgba(var(--color-cyan-rgb),.12);color:var(--text-normal);font-size:.86em;font-weight:600;letter-spacing:.04em;padding:.14em .55em;border-radius:.34em;white-space:nowrap">直接共用</span> | [单位](obsidian://zn-source?id=x4I) | [m/min](obsidian://zn-source?id=x4Ispeed) | [单位](obsidian://zn-source?id=x5E) | [m/min](obsidian://zn-source?id=x5Espeed) |
-| <span style="background:rgba(var(--color-purple-rgb),.12);color:var(--text-normal);font-size:.86em;font-weight:600;letter-spacing:.04em;padding:.14em .55em;border-radius:.34em;white-space:nowrap">需要转换</span> | [位号](obsidian://zn-source?id=x4B) | [center_speed_pv](obsidian://zn-source?id=x4Bspeed) | [路径](obsidian://zn-source?id=x5C) | [/aygg_plan/cp1/base/center_speed_pv](obsidian://zn-source?id=x5Cspeed) |
-
-**唯一键标识点位，路径表示点位在树上的位置。** 本例在生产计划树根路径下依次拼接机组代码、分类代码和位号。导出时只选所需的数据点，跳过目录。
-
-| 处理方式 | 所属模板 | 字段名 | 示例值 | 配置说明 |
-| --- | --- | --- | --- | --- |
-| <span style="background:rgba(var(--color-blue-rgb),.12);color:var(--text-normal);font-size:.86em;font-weight:600;letter-spacing:.04em;padding:.14em .55em;border-radius:.34em;white-space:nowrap">单独配置</span> | 生产计划树 | [类型](obsidian://zn-source?id=x5A) | [数据点](obsidian://zn-source?id=x5Aspeed) | 区分目录和数据点。 |
-
-## 4. 生产计划树 → iView
+## 3. 生产计划树 → iView
 
 | 处理方式 | 树节点字段名 | 来源示例值 | iView字段名 | 目标示例值 |
 | --- | --- | --- | --- | --- |
@@ -113,7 +98,7 @@
 | <span style="background:rgba(var(--color-blue-rgb),.12);color:var(--text-normal);font-size:.86em;font-weight:600;letter-spacing:.04em;padding:.14em .55em;border-radius:.34em;white-space:nowrap">单独配置</span>   | [是否覆盖数据](obsidian://zn-source?id=x6M) | [留空](obsidian://zn-source?id=x6Mspeed)        | 按导入覆盖策略设置。                |
 | <span style="background:rgba(var(--color-blue-rgb),.12);color:var(--text-normal);font-size:.86em;font-weight:600;letter-spacing:.04em;padding:.14em .55em;border-radius:.34em;white-space:nowrap">单独配置</span>   | [备注](obsidian://zn-source?id=x6L)     | [备注](obsidian://zn-source?id=x6Lspeed)        | 按需补充说明。                   |
 
-## 5. 批量导入与删除
+## 4. 批量导入与删除
 
 - 建议支持整台采集器导入，树结构单次至少容纳 7,918 个点。导入前检查任务关联、[唯一键](obsidian://zn-source?id=x5D) 冲突和 [路径](obsidian://zn-source?id=x5C) 重复。
 - 多选删除时显示所选点数及关联的转发任务，确认后再删除。
