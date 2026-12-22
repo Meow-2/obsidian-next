@@ -8,7 +8,7 @@
 | <span style="background:rgba(var(--color-purple-rgb),.12);color:var(--text-normal);font-size:.86em;font-weight:600;letter-spacing:.04em;padding:.14em .55em;border-radius:.34em;white-space:nowrap">需要转换</span> | 由来源字段按规则生成，避免重复手填。        |
 | <span style="background:rgba(var(--color-blue-rgb),.12);color:var(--text-normal);font-size:.86em;font-weight:600;letter-spacing:.04em;padding:.14em .55em;border-radius:.34em;white-space:nowrap">单独配置</span>   | 由所属平台或业务规则决定，可保留默认值或按需留空。 |
 
-合表示例见 [[一台采集器连接多个 PLC，点位只按主题归属]]。
+合表示例见 [[多 PLC 采集器任务与点位合并导出及多维度批量导入方案]]。
 
 ## 1. 采集器任务 → 多维度消息
 
