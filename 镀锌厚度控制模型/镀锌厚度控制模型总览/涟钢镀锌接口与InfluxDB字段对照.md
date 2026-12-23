@@ -19,14 +19,14 @@
 
 库名 `LZJK_CGL2`。先按下表找业务对象，再按 Excel 页名和行号回查。字段名保留大小写、拼写及尾部下划线。Excel 的类型和单位仅描述源接口。
 
-| 要回答的问题 | 表与字段 | 使用条件 |
-|---|---|---|
-| 生产哪一卷，目标是多少 | `Coil_product_info.coil_no`、`width`、`thickness`、`thickness_zn` | 卷号加生产时间窗。目标单面或双面合计待核 |
-| 某段带钢何时经过气刀 | `pos_realtime_knife.coil_no_tag`、`length`、`time` | 限定 `deviceName='Knife'`，在同卷连续计长段内匹配 |
-| 当时如何喷吹 | `Knife` 中的 `act` 反馈和 `set` 指令 | 按过气刀时间取数，相同名称在跟踪表也有记录。压力倍率待核 |
-| 当时带速多少 | `Whole_overview.pv` | 气刀取 `deviceName='Whole_overview_furnace'`，单位 m/min |
-| 最终镀了多少锌 | `Zn_thickness_L2.pv` | `deviceName='Zn_thickness'`，按 `surface` 分面，mg/m² 除以 1000 转 g/m² |
-| 一级读数如何复核 | `Zn_thickness_L1` 的 `pv_coat_upper/lower`、`position_head_upper/lower`、`pv_offset_upper/lower` | upper、lower 为两个字段后缀，单位待核，仅核趋势 |
+| 要回答的问题      | 表与字段                                                                                          | 使用条件                                                            |
+| ----------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| 生产哪一卷，目标是多少 | `Coil_product_info.coil_no`、`width`、`thickness`、`thickness_zn`                                | 卷号加生产时间窗。目标单面或双面合计待核                                            |
+| 某段带钢何时经过气刀  | `pos_realtime_knife.coil_no_tag`、`length`、`time`                                              | 限定 `deviceName='Knife'`，在同卷连续计长段内匹配                             |
+| 当时如何喷吹      | `Knife` 中的 `act` 反馈和 `set` 指令                                                                 | 按过气刀时间取数，相同名称在跟踪表也有记录。压力倍率待核                                    |
+| 当时带速多少      | `Whole_overview.pv`                                                                           | 气刀取 `deviceName='Whole_overview_furnace'`，单位 m/min              |
+| 最终镀了多少锌     | `Zn_thickness_L2.pv`                                                                          | `deviceName='Zn_thickness'`，按 `surface` 分面，mg/m² 除以 1000 转 g/m² |
+| 一级读数如何复核    | `Zn_thickness_L1` 的 `pv_coat_upper/lower`、`position_head_upper/lower`、`pv_offset_upper/lower` | upper、lower 为两个字段后缀，单位待核，仅核趋势                                   |
 
 **对齐限制**　先用产品卷号匹配两处的 `coil_no_tag`，再核实计长零点和时钟。项目字典记载样卷两处末点计长差约 71.76 m，两路压力约错开 63 s。不能把该差值作为全线固定补偿，也不能把测厚时刻直接当作气刀时刻。
 
