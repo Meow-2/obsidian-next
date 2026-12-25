@@ -4,16 +4,17 @@ BEGIN;
 
 -- 先定义公共列及约束，再复制结构。分表特有的非空约束在复制后添加。
 CREATE TABLE public.zn_unsteady_scan_pair (
-    line_id text NOT NULL,
     coil_no text NOT NULL,
+    -- 同一卷号内分面唯一，格式为首点 UTC 时间_首点计长毫米数_同值序号。
     upper_scan_id text NOT NULL,
     lower_scan_id text NOT NULL,
-    clean_version text NOT NULL,
     updated_at timestamptz NOT NULL DEFAULT now(),
     steel_grade text,
     width_mm double precision NOT NULL CHECK (width_mm > 0),
     thickness_mm double precision CHECK (thickness_mm > 0),
-    target_total_gm2 double precision CHECK (target_total_gm2 > 0),
+    -- 上、下表面镀锌目标（g/m²），当前分别取产品双面设定值的一半。
+    upper_target_gm2 double precision CHECK (upper_target_gm2 > 0),
+    lower_target_gm2 double precision CHECK (lower_target_gm2 > 0),
     upper_start_at timestamptz NOT NULL,
     upper_end_at timestamptz NOT NULL,
     lower_start_at timestamptz NOT NULL,
@@ -41,8 +42,8 @@ CREATE TABLE public.zn_unsteady_scan_pair (
     pot_temp_c double precision,
     pot_al_pct double precision,
     window_stats jsonb NOT NULL CHECK (jsonb_typeof(window_stats) = 'object'),
-    PRIMARY KEY (line_id, coil_no, upper_scan_id),
-    UNIQUE (line_id, coil_no, lower_scan_id),
+    PRIMARY KEY (coil_no, upper_scan_id),
+    UNIQUE (coil_no, lower_scan_id),
     CHECK (upper_start_at <= upper_end_at AND lower_start_at <= lower_end_at),
     CHECK (upper_start_mm < upper_end_mm AND lower_start_mm < lower_end_mm),
     CHECK (least(upper_end_mm, lower_end_mm) > greatest(upper_start_mm, lower_start_mm)),
@@ -54,11 +55,12 @@ CREATE TABLE public.zn_steady_scan_pair (
     LIKE public.zn_unsteady_scan_pair INCLUDING DEFAULTS INCLUDING CONSTRAINTS INCLUDING INDEXES
 );
 
--- 稳态样本必须具备完整工况，数值阈值由对应版本的判定程序检查。
+-- 稳态样本必须具备完整工况，数值阈值由判定程序检查。
 ALTER TABLE public.zn_steady_scan_pair
     ALTER COLUMN steel_grade SET NOT NULL,
     ALTER COLUMN thickness_mm SET NOT NULL,
-    ALTER COLUMN target_total_gm2 SET NOT NULL,
+    ALTER COLUMN upper_target_gm2 SET NOT NULL,
+    ALTER COLUMN lower_target_gm2 SET NOT NULL,
     ALTER COLUMN knife_start_at SET NOT NULL,
     ALTER COLUMN knife_end_at SET NOT NULL,
     ALTER COLUMN speed_m_min SET NOT NULL,
