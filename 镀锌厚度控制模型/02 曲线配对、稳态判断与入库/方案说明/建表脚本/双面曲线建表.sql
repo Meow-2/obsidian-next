@@ -5,9 +5,6 @@ BEGIN;
 -- 先定义公共列及约束，再复制结构。分表特有的非空约束在复制后添加。
 CREATE TABLE public.zn_unsteady_scan_pair (
     coil_no text NOT NULL,
-    -- 同一卷号内分面唯一，格式为首点 UTC 时间_首点计长毫米数_同值序号。
-    upper_scan_id text NOT NULL,
-    lower_scan_id text NOT NULL,
     updated_at timestamptz NOT NULL DEFAULT now(),
     steel_grade text,
     width_mm double precision NOT NULL CHECK (width_mm > 0),
@@ -42,8 +39,9 @@ CREATE TABLE public.zn_unsteady_scan_pair (
     pot_temp_c double precision,
     pot_al_pct double precision,
     window_stats jsonb NOT NULL CHECK (jsonb_typeof(window_stats) = 'object'),
-    PRIMARY KEY (coil_no, upper_scan_id),
-    UNIQUE (coil_no, lower_scan_id),
+    -- 分面核对横扫的时间和计长范围，避免仅按采集时间误判重复。
+    PRIMARY KEY (coil_no, upper_start_at, upper_end_at, upper_start_mm, upper_end_mm),
+    UNIQUE (coil_no, lower_start_at, lower_end_at, lower_start_mm, lower_end_mm),
     CHECK (upper_start_at <= upper_end_at AND lower_start_at <= lower_end_at),
     CHECK (upper_start_mm < upper_end_mm AND lower_start_mm < lower_end_mm),
     CHECK (least(upper_end_mm, lower_end_mm) > greatest(upper_start_mm, lower_start_mm)),
@@ -86,8 +84,6 @@ ALTER TABLE public.zn_unsteady_scan_pair
         jsonb_typeof(reasons) = 'array' AND jsonb_array_length(reasons) > 0
     );
 
-CREATE INDEX zn_steady_coil_time ON public.zn_steady_scan_pair (coil_no, upper_start_at);
-CREATE INDEX zn_unsteady_coil_time ON public.zn_unsteady_scan_pair (coil_no, upper_start_at);
 CREATE INDEX zn_unsteady_reasons ON public.zn_unsteady_scan_pair USING gin (reasons jsonb_path_ops);
 
 COMMENT ON TABLE public.zn_steady_scan_pair IS '各卷已配对且通过稳态检查的双面曲线，每对一行';
