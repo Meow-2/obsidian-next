@@ -43,7 +43,7 @@
 | `skwe_ds_act_pos`             | 框架传动侧扭转位置 mm        | -3                   | 数值  |
 | `skwe_os_act_pos`             | 框架操作侧扭转位置 mm        | 11.3                 | 数值  |
 | `correct_roll_act_pos_`       | 校正辊实际位置 mm          | 19                   | 数值  |
-| `scan_act_pos`                | 气刀 SCAN 实际位置 mm     | 8.9                  | 数值  |
+| `scan_act_pos`                | 气刀左右扫描实际位置 mm  | 8.9                  | 数值  |
 | `blower1_set_speed`           | 1 号风机设定转速（单位待核）     | 8                    | 数值  |
 | `blower1_act_speed`           | 1 号风机实际转速（单位待核）     | 523                  | 数值  |
 | `blower2_set_speed`           | 2 号风机设定转速（单位待核）     | 0                    | 数值  |
