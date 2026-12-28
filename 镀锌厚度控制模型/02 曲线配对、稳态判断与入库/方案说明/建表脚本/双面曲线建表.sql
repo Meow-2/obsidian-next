@@ -21,9 +21,9 @@ CREATE TABLE public.zn_unsteady_scan_pair (
     lower_start_mm bigint NOT NULL,
     lower_end_mm bigint NOT NULL,
     overlap_ratio double precision NOT NULL CHECK (overlap_ratio > 0 AND overlap_ratio <= 1),
-    -- 上下表面按采集顺序保存 time、length_mm、x_mm、x_norm、weight_gm2、knife_at、knife_length_diff_mm。
-    -- length_mm 取自 Zn_thickness_L2.length，按整数毫米保存，无需换算。
-    -- 计长差为气刀计长减测厚计长（mm），未匹配时过气刀时间及计长差均为 JSON null。
+    -- 上下表面按采集顺序保存 thickness_at、thickness_length_mm、knife_at、knife_length_mm、x_mm、x_norm、weight_gm2。
+    -- 两个工位分别取 Zn_thickness_L2 和 pos_realtime_knife 的 UTC 时间及原始计长（整数毫米）。
+    -- 未匹配时 knife_at 和 knife_length_mm 均为 JSON null。计长偏差按气刀计长减测厚计长计算。
     upper_points jsonb NOT NULL CHECK (jsonb_typeof(upper_points) = 'array' AND jsonb_array_length(upper_points) > 0),
     lower_points jsonb NOT NULL CHECK (jsonb_typeof(lower_points) = 'array' AND jsonb_array_length(lower_points) > 0),
     knife_start_at timestamptz,
