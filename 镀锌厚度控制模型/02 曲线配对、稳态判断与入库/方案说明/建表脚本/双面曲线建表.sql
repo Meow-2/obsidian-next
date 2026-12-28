@@ -46,7 +46,6 @@ CREATE TABLE public.zn_unsteady_scan_pair (
     lower_gas_temp_c double precision, -- 下气刀入口气体温度（℃）
     strip_temp_c double precision,     -- 带钢入锅温度（℃）
     pot_temp_c double precision,       -- 锌液实际温度（℃），取 Zn_pot.pv_temp_zn
-    window_stats jsonb NOT NULL CHECK (jsonb_typeof(window_stats) = 'object'),
     -- 分面核对横扫的时间和计长范围，避免仅按采集时间误判重复。
     PRIMARY KEY (coil_no, upper_start_at, upper_end_at, upper_start_mm, upper_end_mm),
     UNIQUE (coil_no, lower_start_at, lower_end_at, lower_start_mm, lower_end_mm),
