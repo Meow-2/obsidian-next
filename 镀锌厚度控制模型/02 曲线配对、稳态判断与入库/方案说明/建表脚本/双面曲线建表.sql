@@ -28,7 +28,7 @@ CREATE TABLE public.zn_unsteady_scan_pair (
     lower_points jsonb NOT NULL CHECK (jsonb_typeof(lower_points) = 'array' AND jsonb_array_length(lower_points) > 0),
     knife_start_at timestamptz,
     knife_end_at timestamptz,
-    -- 工况列只取双面合并区间的实际反馈均值。设备设定值仅用于稳态判定，不能替代缺失的实际值。
+    -- 工况列只取双面合并区间的实际反馈均值。设备设定值不参与稳态判断、工况统计和缺测补值。
     speed_m_min double precision,
     upper_pressure_mbar double precision,
     lower_pressure_mbar double precision,
@@ -45,7 +45,7 @@ CREATE TABLE public.zn_unsteady_scan_pair (
     upper_gas_temp_c double precision, -- 上气刀入口气体温度（℃）
     lower_gas_temp_c double precision, -- 下气刀入口气体温度（℃）
     strip_temp_c double precision,     -- 带钢入锅温度（℃）
-    pot_temp_c double precision,       -- 锌液实际温度（℃），取数前需核对现场反馈点
+    pot_temp_c double precision,       -- 锌液实际温度（℃），取 Zn_pot.pv_temp_zn
     window_stats jsonb NOT NULL CHECK (jsonb_typeof(window_stats) = 'object'),
     -- 分面核对横扫的时间和计长范围，避免仅按采集时间误判重复。
     PRIMARY KEY (coil_no, upper_start_at, upper_end_at, upper_start_mm, upper_end_mm),
