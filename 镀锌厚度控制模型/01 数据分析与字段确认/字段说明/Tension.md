@@ -22,9 +22,6 @@
 |---|---|---|---|
 | `time` | 采集时间（UTC） | 2026-10-14T05:48:48.579Z | 时间 |
 | `deviceName` | 设备标识 | Tension | 标签 |
-| `pv_grate` | 带钢入锅温度 ℃ | undefined | 数值 |
-| `sv_temp_zn` | 锌液温度 ℃，接口 ZINC_TEMP | undefined | 数值 |
-| `preOxidation_air_status` | 预氧化段空气状态，具体含义待核 | undefined | 数值 |
 | `pv_tension_zn` | 镀锌段张力实测值 kN | 20.044 | 数值 |
 | `sv_ref_tension_zn` | 镀锌段张力参考设定值 | 20 | 数值 |
 | `status_tension_zn` | 镀锌段状态 | true | 布尔 |

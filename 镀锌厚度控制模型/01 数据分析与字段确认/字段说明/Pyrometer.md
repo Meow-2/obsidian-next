@@ -23,7 +23,6 @@
 | `time` | 采集时间（UTC） | 2026-10-14T05:48:48.629Z | 时间 |
 | `deviceName` | 设备标识 | Pyrometer | 标签 |
 | `pv_grate` | 带钢入锅温度 ℃ | 467.355 | 数值 |
-| `sv_temp_zn` | 锌液温度 ℃，接口 ZINC_TEMP | undefined | 数值 |
 | `preOxidation_air_status` | 预氧化段空气状态，具体含义待核 | false | 布尔 |
 | `pv_pre_oxidation` | 预氧化段温度读数 | 597.201 | 数值 |
 | `pv_heating_1` | 加热一段温度读数 | 588.96 | 数值 |
