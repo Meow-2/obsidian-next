@@ -39,8 +39,12 @@ CREATE TABLE public.zn_unsteady_scan_pair (
     frame_os_mm double precision,
     frame_ds_mm double precision,
     roll_mm double precision,
-    pot_temp_c double precision,
-    pot_al_pct double precision,
+    -- 双面合并区间内各自的采样均值。非稳态表允许缺测字段为空。
+    tension_kn double precision,       -- 镀锌段张力（kN）
+    upper_gas_temp_c double precision, -- 上气刀入口气体温度（℃）
+    lower_gas_temp_c double precision, -- 下气刀入口气体温度（℃）
+    strip_temp_c double precision,     -- 带钢入锅温度（℃）
+    pot_temp_c double precision,       -- 锌锅温度（℃）
     window_stats jsonb NOT NULL CHECK (jsonb_typeof(window_stats) = 'object'),
     -- 分面核对横扫的时间和计长范围，避免仅按采集时间误判重复。
     PRIMARY KEY (coil_no, upper_start_at, upper_end_at, upper_start_mm, upper_end_mm),
@@ -76,7 +80,10 @@ ALTER TABLE public.zn_steady_scan_pair
     ALTER COLUMN frame_ds_mm SET NOT NULL,
     ALTER COLUMN roll_mm SET NOT NULL,
     ALTER COLUMN pot_temp_c SET NOT NULL,
-    ALTER COLUMN pot_al_pct SET NOT NULL,
+    ALTER COLUMN tension_kn SET NOT NULL,
+    ALTER COLUMN upper_gas_temp_c SET NOT NULL,
+    ALTER COLUMN lower_gas_temp_c SET NOT NULL,
+    ALTER COLUMN strip_temp_c SET NOT NULL,
     ADD CHECK (speed_m_min > 0 AND upper_pressure_mbar > 0 AND lower_pressure_mbar > 0),
     ADD CHECK (upper_start_at < upper_end_at AND lower_start_at < lower_end_at),
     ADD CHECK (knife_start_at < knife_end_at AND knife_end_at < greatest(upper_end_at,lower_end_at));
