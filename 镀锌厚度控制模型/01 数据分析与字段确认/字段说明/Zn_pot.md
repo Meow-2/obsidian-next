@@ -20,8 +20,6 @@
 |---|---|---|---|
 | `time` | 采集时间（UTC） | 2026-10-14T05:48:48.739Z | 时间 |
 | `deviceName` | 设备标识 | Zn_pot | 标签 |
-| `pv_grate` | 带钢入锅温度 ℃ | undefined | 数值 |
 | `sv_temp_zn` | 锌液温度 ℃，接口 ZINC_TEMP | 456.892 | 数值 |
-| `preOxidation_air_status` | 预氧化段空气状态，具体含义待核 | undefined | 数值 |
 
 [[镀锌生产数据表及关联关系]]
